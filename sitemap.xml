@@ -15,6 +15,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://doctor-howard-lee.github.io/"/>
   </url>
   <url>
+    <loc>https://doctor-howard-lee.github.io/research/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://doctor-howard-lee.github.io/research/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doctor-howard-lee.github.io/en/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doctor-howard-lee.github.io/research/"/>
+  </url>
+  <url>
+    <loc>https://doctor-howard-lee.github.io/en/research/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://doctor-howard-lee.github.io/research/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doctor-howard-lee.github.io/en/research/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doctor-howard-lee.github.io/research/"/>
+  </url>
+  <url>
+    <loc>https://doctor-howard-lee.github.io/achievements/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://doctor-howard-lee.github.io/achievements/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doctor-howard-lee.github.io/en/achievements/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doctor-howard-lee.github.io/achievements/"/>
+  </url>
+  <url>
+    <loc>https://doctor-howard-lee.github.io/en/achievements/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://doctor-howard-lee.github.io/achievements/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doctor-howard-lee.github.io/en/achievements/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doctor-howard-lee.github.io/achievements/"/>
+  </url>
+  <url>
     <loc>https://doctor-howard-lee.github.io/posts/2026-07-rn-covid-mrna-vaccine-irae-ici.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -44,6 +72,6 @@
   </url>
   <url>
     <loc>https://doctor-howard-lee.github.io/docs/cv.pdf</loc>
-    <lastmod>2026-05-07</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>

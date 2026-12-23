@@ -58,6 +58,56 @@ const CUSDIS_APP_ID = '';  // Cusdis 留言的 App ID；填入後文章底部才
     mark();
   }
 
+  /* 研究總覽：停在方塊上顯示該篇的提問；按方法名稱，下面的清單只留那一類 */
+  const map = $('.map');
+  if (map) {
+    const say = $('.map-say'), only = $('.only'), items = $$('.asks>li');
+    const show = m => {
+      let n = 0, name = '';
+      items.forEach(i => { i.hidden = !!m && i.dataset.m !== m; if (!i.hidden) n++; });
+      $$('.topic').forEach(t => { t.hidden = $$('.asks>li', t).every(i => i.hidden); });
+      $$('[data-c]', map).forEach(c => c.classList.toggle('off', !!m && c.dataset.c !== m));
+      $$('button', map).forEach(b => {
+        const on = b.dataset.m === m;
+        b.setAttribute('aria-pressed', on);
+        if (on) name = b.textContent;
+      });
+      only.hidden = !m;
+      only.textContent = m ? only.dataset.t.replace('{}', name).replace('{}', n) : '';
+      if (m) {
+        const all = Object.assign(document.createElement('button'), { type: 'button', textContent: only.dataset.all });
+        all.addEventListener('click', () => { show(); $('button', map).focus(); });
+        only.append(all);
+      }
+    };
+    $$('.m', map).forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.m = s.dataset.m; b.innerHTML = s.innerHTML;
+      b.setAttribute('aria-pressed', false);
+      b.addEventListener('click', () => show(b.getAttribute('aria-pressed') === 'true' ? undefined : b.dataset.m));
+      s.replaceWith(b);
+    });
+    $$('.dot', map).forEach(d => {
+      const tell = () => {
+        const i = document.getElementById(d.hash.slice(1));
+        say.textContent = $('h3', i).textContent;
+        say.append(Object.assign(document.createElement('span'), { textContent: d.dataset.j }));
+      };
+      d.addEventListener('mouseenter', tell); d.addEventListener('focus', tell);
+      d.addEventListener('click', () => { if (document.getElementById(d.hash.slice(1)).hidden) show(); });
+    });
+  }
+
+  /* 獎項與研究計畫的時間軸：停在方塊或橫條上，下方顯示那一項的名稱 */
+  $$('.yrs a').forEach(a => {
+    const tell = () => {
+      const i = document.getElementById(a.hash.slice(1)), say = $('.map-say');
+      say.textContent = $('b', i).textContent;
+      say.append(Object.assign(document.createElement('span'), { textContent: $('dt', i).textContent }));
+    };
+    a.addEventListener('mouseenter', tell); a.addEventListener('focus', tell);
+  });
+
   /* 留言 */
   const talk = $('#talk');
   if (talk && CUSDIS_APP_ID) {
