@@ -1,0 +1,57 @@
+name: 通知搜尋引擎有新頁面
+# 網站更新後，把這次改動的網址交給 IndexNow（Bing、Yandex 等搜尋引擎共用的通知管道）。
+# 只送出公開網址。想停用時，刪掉這個檔案即可。
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', '.github/workflows/indexnow.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 等網站更新完成，再送出網址
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess, time, urllib.request
+          HOST = 'doctor-howard-lee.github.io'
+          SITE = f'https://{HOST}/'
+          KEY = '90a0c03a26d1b3172da96bc14d8f2e8d'
+          sitemap = open('sitemap.xml', encoding='utf-8').read()
+          every = re.findall(r'<loc>(.*?)</loc>', sitemap)
+          def get(url):
+              ask = urllib.request.Request(url, headers={'User-Agent': 'site-update-check'})
+              with urllib.request.urlopen(ask, timeout=30) as r:
+                  return r.read().decode('utf-8')
+          # GitHub Pages 需要一點時間；線上的網站地圖和這一版相同才往下做
+          for _ in range(40):
+              try:
+                  if get(f'{SITE}sitemap.xml?t={int(time.time())}').strip() == sitemap.strip():
+                      break
+              except Exception as e:
+                  print('還沒好：', e)
+              time.sleep(15)
+          before = os.environ.get('BEFORE') or ''
+          urls = every
+          if re.fullmatch(r'[0-9a-f]{40}', before) and set(before) != {'0'}:
+              names = subprocess.run(['git', 'diff', '--name-only', before, 'HEAD'], capture_output=True, text=True).stdout.split('\n')
+              changed = {SITE + re.sub(r'(^|/)index\.html$', r'\1', n) for n in names if n.endswith('.html')}
+              # 這個檔案本身有改動時（例如第一次啟用），送出全部網址
+              urls = every if '.github/workflows/indexnow.yml' in names else [u for u in every if u in changed]
+          if not urls:
+              print('這次沒有網站地圖裡的頁面改動，不用通知。')
+              raise SystemExit
+          body = json.dumps({'host': HOST, 'key': KEY, 'keyLocation': f'{SITE}{KEY}.txt', 'urlList': urls}).encode()
+          ask = urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(ask, timeout=60) as r:
+              print('已送出', len(urls), '個網址，回應', r.status)
+          print('\n'.join(urls))
+          PY
