@@ -31,10 +31,11 @@ jobs:
               ask = urllib.request.Request(url, headers={'User-Agent': 'site-update-check'})
               with urllib.request.urlopen(ask, timeout=30) as r:
                   return r.read().decode('utf-8')
-          # GitHub Pages 需要一點時間；線上的網站地圖和這一版相同才往下做
+          # GitHub Pages 需要一點時間；線上的網站地圖和這一版相同、驗證檔也打得開，才往下做
           for _ in range(40):
               try:
-                  if get(f'{SITE}sitemap.xml?t={int(time.time())}').strip() == sitemap.strip():
+                  now = int(time.time())
+                  if get(f'{SITE}sitemap.xml?t={now}').strip() == sitemap.strip() and get(f'{SITE}{KEY}.txt?t={now}').strip() == KEY:
                       break
               except Exception as e:
                   print('還沒好：', e)
