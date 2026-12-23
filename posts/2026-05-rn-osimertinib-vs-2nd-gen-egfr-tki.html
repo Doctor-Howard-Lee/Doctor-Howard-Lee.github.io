@@ -1,949 +1,176 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>研究筆記｜第一線 Osimertinib vs 第二代 EGFR-TKI 在 EGFR-mutant NSCLC — Chen PH, Jhou HJ, Chang WC, …, Lee CH, JCO Oncology Practice 2026</title>
-<meta name="description" content="2026 年發表於 JCO Oncology Practice 的真實世界 target trial emulation 研究 — 在轉移性 EGFR-mutant NSCLC,直接比較第一線 osimertinib 與第二代 EGFR-TKI 的存活、毒性、健保利用、藥物經濟學。研究筆記:研究問題、設計選擇、結果、Sequential therapy 取捨、方法學反思。" />
-<meta name="keywords" content="osimertinib, afatinib, dacomitinib, EGFR TKI, NSCLC, lung cancer, target trial emulation, propensity score matching, TriNetX, FLAURA, sequential therapy, 李卓豪, real-world evidence" />
-<meta name="author" content="Cho-Hao Howard Lee, MD" />
-<meta name="robots" content="index, follow" />
-
-<link rel="canonical" href="https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html" />
-
-<meta property="og:type" content="article" />
-<meta property="og:site_name" content="李卓豪 醫師 ・ Cho-Hao Howard Lee, MD" />
-<meta property="og:url" content="https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html" />
-<meta property="og:title" content="研究筆記:第一線 Osimertinib 真的比第二代 EGFR-TKI 好嗎?— 1,554 對 PSM 配對的真實世界證據" />
-<meta property="og:description" content="2026 年 JCO Oncology Practice 真實世界 target trial emulation 研究 — 第一線 osimertinib OS 53.4 vs 33.2 月、HR 0.618,sequential therapy 雖然 OS 持平但毒性顯著較高,每千人省下 $5.73M。" />
-<meta property="og:image" content="https://doctor-howard-lee.github.io/images/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki-cover.svg" />
-<meta property="og:locale" content="zh_TW" />
-<meta property="article:author" content="Cho-Hao Howard Lee" />
-<meta property="article:published_time" content="2026-05-14" />
-<meta property="article:section" content="Research Notes" />
-<meta property="article:tag" content="real-world evidence" />
-<meta property="article:tag" content="target trial emulation" />
-<meta property="article:tag" content="EGFR-mutant NSCLC" />
-<meta property="article:tag" content="osimertinib" />
-<meta property="article:tag" content="lung cancer" />
-
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="研究筆記:Osimertinib vs 第二代 EGFR-TKI 在轉移性 EGFR-mutant NSCLC" />
-<meta name="twitter:description" content="2026 JCO Oncology Practice 真實世界 target trial emulation 研究 — 存活、毒性、健保利用、Sequential therapy 取捨。" />
-<meta name="twitter:image" content="https://doctor-howard-lee.github.io/images/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki-cover.svg" />
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "headline": "Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation EGFR-TKIs in Metastatic EGFR-Mutant Non-Small Cell Lung Cancer",
-  "description": "Research note on a target-trial-emulation, propensity-matched retrospective analysis comparing first-line osimertinib with second-generation EGFR-TKIs in metastatic EGFR-mutant NSCLC, with secondary analyses of sequential therapy and economic outcomes.",
-  "url": "https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html",
-  "datePublished": "2026-05-14",
-  "inLanguage": "zh-Hant",
-  "author": {
-    "@type": "Physician",
-    "name": "Cho-Hao Howard Lee",
-    "url": "https://doctor-howard-lee.github.io/"
-  },
-  "isBasedOn": {
-    "@type": "ScholarlyArticle",
-    "name": "Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation EGFR-TKIs in Metastatic EGFR-Mutant Non-Small Cell Lung Cancer",
-    "publisher": "JCO Oncology Practice (ASCO)",
-    "datePublished": "2026"
-  }
-}
-</script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一線 Osimertinib 真的比第二代 EGFR-TKI 好嗎？｜李卓豪醫師研究筆記</title>
+<meta name="description" content="2026 年發表於 JCO Oncology Practice 的真實世界 target trial emulation 研究——在轉移性 EGFR-mutant NSCLC，直接比較第一線 osimertinib 與第二代 EGFR-TKI 的存活、毒性、健保利用、藥物經濟學。研究筆記：研究問題、設計選擇、結果、Sequential therapy 取捨、方法學反思。">
+<meta name="author" content="Cho-Hao Howard Lee, MD">
+<link rel="canonical" href="https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="李卓豪 醫師 Cho-Hao Howard Lee, MD">
+<meta property="og:url" content="https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html">
+<meta property="og:title" content="第一線 Osimertinib 真的比第二代 EGFR-TKI 好嗎？">
+<meta property="og:description" content="2026 年發表於 JCO Oncology Practice 的真實世界 target trial emulation 研究——在轉移性 EGFR-mutant NSCLC，直接比較第一線 osimertinib 與第二代 EGFR-TKI 的存活、毒性、健保利用、藥物經濟學。研究筆記：研究問題、設計選擇、結果、Sequential therapy 取捨、方法學反思。">
+<meta property="og:image" content="https://doctor-howard-lee.github.io/images/share/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta property="article:author" content="Cho-Hao Howard Lee">
+<meta property="article:published_time" content="2026-05-14">
+<meta property="article:section" content="Research Notes">
+<meta property="article:tag" content="real-world evidence">
+<meta property="article:tag" content="target trial emulation">
+<meta property="article:tag" content="EGFR-mutant NSCLC">
+<meta property="article:tag" content="osimertinib">
+<meta property="article:tag" content="lung cancer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#30302e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --ink:        #1a1a18;
-  --ink-soft:   #3b3a36;
-  --paper:      #f5f1ea;
-  --paper-warm: #ede6d8;
-  --line:       #d8cfbd;
-  --green:      #143b34;
-  --green-deep: #0c2a25;
-  --moss:       #5b7a64;
-  --bronze:     #a8703f;
-  --bronze-soft:#c79a6e;
-  --stone:      #948a78;
-  /* Research-note accent: deeper teal-blue */
-  --accent:     #2c5b6e;
-  --accent-soft:#7ea2b1;
-
-  --serif-en: "Fraunces", "Noto Serif TC", Georgia, serif;
-  --serif-cjk:"Noto Serif TC", "Fraunces", serif;
-  --sans:     "Manrope", "Noto Sans TC", -apple-system, sans-serif;
-  --sans-cjk: "Noto Sans TC", "Manrope", sans-serif;
-  --mono:     "JetBrains Mono", "SF Mono", Menlo, monospace;
-
-  --container: 720px;
-  --gutter: clamp(20px, 4vw, 40px);
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..700&family=Noto+Serif+TC:wght@500..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ScholarlyArticle",
+ "headline": "Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation EGFR-TKIs in Metastatic EGFR-Mutant Non-Small Cell Lung Cancer",
+ "description": "Research note on a target-trial-emulation, propensity-matched retrospective analysis comparing first-line osimertinib with second-generation EGFR-TKIs in metastatic EGFR-mutant NSCLC, with secondary analyses of sequential therapy and economic outcomes.",
+ "url": "https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html",
+ "datePublished": "2026-05-14",
+ "inLanguage": "zh-Hant",
+ "author": {
+  "@type": "Physician",
+  "name": "Cho-Hao Howard Lee",
+  "url": "https://doctor-howard-lee.github.io/"
+ },
+ "isBasedOn": {
+  "@type": "ScholarlyArticle",
+  "name": "Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation EGFR-TKIs in Metastatic EGFR-Mutant Non-Small Cell Lung Cancer",
+  "publisher": "JCO Oncology Practice (ASCO)",
+  "datePublished": "2026"
+ },
+ "image": "https://doctor-howard-lee.github.io/images/share/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.jpg",
+ "dateModified": "2026-12-23"
 }
-
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{
-  font-family:var(--sans-cjk);background:var(--paper);color:var(--ink);
-  line-height:1.75;font-weight:400;
-  background-image:
-    radial-gradient(circle at 15% 5%, rgba(44,91,110,.06), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(168,112,63,.04), transparent 50%);
-}
-a{color:inherit}
-img,svg{max-width:100%;display:block}
-
-nav.top{
-  position:sticky;top:0;z-index:50;
-  padding:18px var(--gutter);
-  background:rgba(245,241,234,.92);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-nav.top .row{
-  max-width:var(--container);margin:0 auto;
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-}
-.brand{
-  font-family:var(--serif-en);font-size:18px;font-weight:500;
-  color:var(--green-deep);letter-spacing:.01em;
-  display:flex;align-items:baseline;gap:8px;
-}
-.brand .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
-.brand .ko{font-family:var(--serif-cjk);font-weight:600}
-.back-link{
-  font-family:var(--sans);font-size:13px;color:var(--ink-soft);
-  letter-spacing:.04em;
-  display:inline-flex;align-items:center;gap:6px;transition:color .25s;
-}
-.back-link:hover{color:var(--accent)}
-.back-link .arrow{font-family:var(--serif-en);font-style:italic}
-
-article{max-width:var(--container);margin:0 auto;padding:60px var(--gutter) 80px}
-
-.article-meta{
-  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
-  font-family:var(--sans-cjk);font-size:12px;
-  letter-spacing:.18em;text-transform:uppercase;
-  color:var(--stone);margin-bottom:32px;
-}
-.article-meta .tag{
-  padding:4px 10px;background:var(--accent);color:var(--paper);
-  border:1px solid var(--accent);border-radius:30px;
-  letter-spacing:.1em;
-}
-.article-meta .tag.outline{background:transparent;color:var(--accent);}
-.article-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--stone)}
-
-h1.title{
-  font-family:var(--serif-cjk);font-weight:500;
-  font-size:clamp(32px,4.6vw,44px);line-height:1.22;
-  letter-spacing:-.005em;color:var(--green-deep);margin-bottom:24px;
-}
-h1.title .em{
-  font-family:var(--serif-en);font-style:italic;
-  color:var(--accent);font-weight:400;
-}
-
-.cite{
-  margin:24px 0 8px;
-  padding:14px 18px;
-  background:var(--paper-warm);border-left:3px solid var(--accent);
-  font-family:var(--serif-en);font-size:13.5px;font-style:italic;
-  line-height:1.65;color:var(--ink-soft);
-  word-break:break-word;
-}
-.cite strong{color:var(--green-deep);font-style:normal;font-weight:600}
-.cite a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-
-.author{
-  margin:30px 0 50px;padding:18px 0;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  display:flex;align-items:center;gap:14px;
-}
-.author-avatar{
-  width:44px;height:44px;border-radius:50%;
-  background:var(--accent);color:var(--paper);
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--serif-cjk);font-weight:500;font-size:18px;
-}
-.author-text{font-size:14px;color:var(--ink-soft)}
-.author-text strong{color:var(--ink);display:block;font-size:15px;margin-bottom:2px}
-
-/* TL;DR callout */
-.tldr{
-  margin:0 0 50px;padding:24px 26px;
-  background:var(--green-deep);color:var(--paper);
-  border-left:4px solid var(--accent-soft);
-}
-.tldr .lbl{
-  font-family:var(--sans);font-size:11px;letter-spacing:.32em;
-  font-weight:600;color:var(--accent-soft);
-  text-transform:uppercase;margin-bottom:10px;
-}
-.tldr p{
-  font-family:var(--serif-cjk);font-size:18px;line-height:1.75;
-  color:var(--paper);margin-bottom:0;
-}
-.tldr p strong{color:#fff}
-
-section{margin-bottom:48px}
-.section-num{
-  font-family:var(--serif-en);font-style:italic;
-  color:var(--accent);font-size:14px;letter-spacing:.02em;margin-bottom:8px;
-}
-h2{
-  font-family:var(--serif-cjk);font-weight:500;
-  font-size:28px;line-height:1.3;letter-spacing:-.005em;
-  color:var(--green-deep);margin-bottom:18px;
-}
-h2 .en{
-  display:block;font-family:var(--serif-en);font-style:italic;
-  font-weight:400;font-size:16px;color:var(--stone);
-  margin-top:4px;letter-spacing:.01em;
-}
-h3{
-  font-family:var(--serif-cjk);font-weight:600;
-  font-size:18px;color:var(--green);
-  margin:32px 0 12px;
-  display:flex;align-items:center;gap:10px;
-}
-h3::before{content:"";width:14px;height:1px;background:var(--accent);flex-shrink:0;}
-p{font-size:16.5px;line-height:1.85;color:var(--ink);margin-bottom:18px}
-p strong{color:var(--green-deep);font-weight:600}
-em.term{font-family:var(--serif-en);font-style:italic;color:var(--accent);font-weight:400}
-ul, ol{margin:0 0 22px 22px;font-size:16.5px;line-height:1.85}
-li{margin-bottom:8px}
-
-.aside{
-  margin:24px 0;padding:18px 22px;
-  background:var(--paper-warm);
-  border-left:3px solid var(--accent);
-  font-size:15px;color:var(--ink-soft);line-height:1.7;
-}
-.aside strong{color:var(--green-deep);display:block;margin-bottom:4px;letter-spacing:.04em}
-
-/* Method box (key methodology steps) */
-.method-box{
-  margin:24px 0;padding:22px 26px;
-  background:rgba(44,91,110,.05);
-  border:1px solid rgba(44,91,110,.18);
-}
-.method-box h4{
-  font-family:var(--sans);font-size:11px;letter-spacing:.28em;
-  text-transform:uppercase;color:var(--accent);font-weight:600;
-  margin-bottom:14px;
-}
-.method-box dl{display:grid;grid-template-columns:120px 1fr;gap:8px 18px;font-size:14px;line-height:1.6}
-.method-box dt{font-weight:600;color:var(--green-deep)}
-.method-box dd{color:var(--ink-soft)}
-.method-box code{font-family:var(--mono);font-size:13px;color:var(--accent);background:rgba(44,91,110,.07);padding:1px 5px;border-radius:2px}
-
-@media (max-width:560px){
-  .method-box dl{grid-template-columns:1fr;gap:2px 0}
-  .method-box dt{margin-top:8px}
-}
-
-/* Findings highlight */
-.headline-stat{
-  margin:30px 0;padding:28px 26px;
-  background:var(--green-deep);color:var(--paper);
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:20px;
-}
-.headline-stat .num{
-  font-family:var(--serif-en);font-style:italic;
-  font-size:48px;line-height:1;color:var(--accent-soft);font-weight:400;
-}
-.headline-stat .text{flex:1;min-width:240px;font-size:15px;line-height:1.6}
-.headline-stat .text strong{color:var(--paper);display:block;margin-bottom:4px;font-size:16px;font-weight:500;letter-spacing:.02em}
-
-figure{
-  margin:36px 0;background:var(--paper);
-  border:1px solid var(--line);padding:28px 22px 22px;
-}
-figure svg{margin:0 auto 12px;display:block}
-figcaption{
-  text-align:center;font-size:13px;color:var(--stone);
-  font-family:var(--serif-en);font-style:italic;
-  letter-spacing:.02em;line-height:1.6;
-  padding-top:10px;border-top:1px solid var(--line);
-}
-figcaption .zh{font-family:var(--serif-cjk);font-style:normal;color:var(--ink-soft);display:block;margin-bottom:4px;font-size:13.5px}
-
-.data-table{
-  width:100%;border-collapse:collapse;
-  font-size:14px;margin:20px 0 28px;
-}
-.data-table th, .data-table td{
-  padding:12px 14px;border-bottom:1px solid var(--line);
-  text-align:left;vertical-align:top;
-}
-.data-table th{
-  font-family:var(--sans-cjk);font-size:12px;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--accent);font-weight:600;
-  border-bottom:2px solid var(--accent);
-}
-.data-table tr:hover{background:rgba(44,91,110,.03)}
-.data-table td:first-child{font-weight:500;color:var(--green-deep)}
-.data-table small{color:var(--stone);font-size:12px}
-
-/* Reflection card (methodological notes) */
-.reflect{
-  margin:24px 0;padding:22px 26px;
-  border:1px dashed var(--accent);
-  background:rgba(44,91,110,.03);
-  font-size:15.5px;line-height:1.75;color:var(--ink);
-}
-.reflect::before{
-  content:"❋  Reflection";
-  display:block;font-family:var(--serif-en);font-style:italic;
-  color:var(--accent);font-size:13px;letter-spacing:.06em;
-  margin-bottom:8px;
-}
-
-.refs{margin-top:60px;padding-top:36px;border-top:1px solid var(--line)}
-.refs h2{font-size:18px;margin-bottom:18px}
-.refs ol{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-left:20px}
-.refs li{margin-bottom:10px}
-.refs em{font-style:italic;color:var(--ink)}
-
-.bottom-cta{
-  margin-top:50px;padding:32px 28px;
-  background:var(--green-deep);color:var(--paper);text-align:center;
-}
-.bottom-cta h3{
-  color:var(--paper);font-family:var(--serif-cjk);font-size:22px;
-  margin-bottom:10px;display:block;
-}
-.bottom-cta h3::before{display:none}
-.bottom-cta p{color:rgba(245,241,234,.85);font-size:15px;margin-bottom:0;line-height:1.7}
-.bottom-cta a{color:var(--accent-soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-
-footer{
-  background:var(--paper-warm);padding:30px var(--gutter);
-  font-size:13px;color:var(--stone);text-align:center;
-  border-top:1px solid var(--line);
-}
-footer a{color:var(--green-deep)}
-
-@media (max-width:680px){
-  article{padding:36px var(--gutter) 60px}
-  h1.title{font-size:28px}
-  .tldr p{font-size:16px}
-  h2{font-size:22px}
-  p, ul, ol{font-size:16px}
-  figure{padding:18px 14px 14px}
-  .headline-stat .num{font-size:38px}
-}
-</style>
+</script>
 </head>
-
-<body>
-
-<nav class="top">
-  <div class="row">
-    <a class="brand" href="../index.html">
-      Cho-Hao Lee<span class="dot"></span><span class="ko">李</span>
-    </a>
-    <a class="back-link" href="../index.html"><span class="arrow">←</span> 回首頁</a>
-  </div>
-</nav>
-
+<body class="post">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="../"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 14 172 55v90l-72 41-72-41V55z" fill="none" stroke="#fff" stroke-width="9"/><path d="M50 66h22v14h24v14h22v12h22v11h14" fill="none" stroke="#fff" stroke-width="11"/><path d="M50 66h16v22h20v19h18v17h20v13h30" fill="none" stroke="#ef7f95" stroke-width="11"/></svg><span>李卓豪 醫師</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
+  <nav id="nav" aria-label="主選單"><a href="../#notes" aria-current="true">研究筆記</a><a href="../#patients">衛教文章</a><a href="../#papers">著作</a><a href="../#about">關於</a><a href="../#team">團隊</a><a href="../#contact">聯絡</a><a class="lang" href="../en/" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main id="main">
 <article>
-
-  <!-- ============================== Hero ============================== -->
+<div class="wrap grid top">
+  <dl class="facts"><dt>類型</dt><dd>研究筆記 03</dd><dt>發表</dt><dd><time datetime="2026-05-14">2026 年 5 月 14 日</time></dd><dt>閱讀時間</dt><dd>約 10 分鐘</dd><dt>主題</dt><dd>肺癌、EGFR</dd></dl>
   <header>
-    <div class="article-meta">
-      <span class="tag">研究筆記</span>
-      <span class="tag outline">Research Note ・ № 03</span>
-      <span class="dot"></span>
-      <span>2026・05</span>
-      <span class="dot"></span>
-      <span>JCO Oncology Practice 2026</span>
-    </div>
-
-    <h1 class="title">
-      第一線 <em class="em">Osimertinib</em> 真的比第二代
-      <em class="em">EGFR-TKI</em> 好嗎? — 從 1,554 對 PSM 配對病人看 OS、毒性、與經濟學
-    </h1>
-
-    <div class="cite">
-      <strong>Chen PH</strong>, Jhou HJ, Chang WC, Chen HY, Kao LT, Hsieh TYJ, Ye RH, Lai SW, Chen JH, Ho CL<sup>*</sup>, <strong>Lee CH</strong><sup>*</sup>.
-      Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation Epidermal Growth Factor Receptor-Tyrosine Kinase Inhibitors in Metastatic Epidermal Growth Factor Receptor–Mutant Non–Small Cell Lung Cancer.
-      <em>JCO Oncology Practice</em>. 2026 May 6 [Epub ahead of print].
-      <br><sup>*</sup> Co-corresponding authors
-      <br><a href="https://doi.org/10.1200/OP-25-01390" target="_blank">DOI: 10.1200/OP-25-01390 →</a>
-    </div>
-
-    <div class="author">
-      <div class="author-avatar">李</div>
-      <div class="author-text">
-        <strong>李卓豪 醫師</strong>
-        三軍總醫院 ・ 血液腫瘤科 ・ Co-Corresponding Author(與 Ho CL 並列)
-      </div>
-    </div>
+    <h1>第一線 Osimertinib <wbr>真的比<wbr>第二代 EGFR-TKI 好嗎？</h1>
+    <p class="deck">從 1,554 位 PSM 配對病人看 OS、毒性與經濟學。</p>
+    
+    <div class="paper"><p class="t" lang="en">Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation Epidermal Growth Factor Receptor-Tyrosine Kinase Inhibitors in Metastatic Epidermal Growth Factor Receptor–Mutant Non–Small Cell Lung Cancer</p><p class="j" lang="en"><cite>JCO Oncology Practice</cite>. 2026 May 6 [Epub ahead of print]</p><p class="a" lang="en">Chen PH, Jhou HJ, Chang WC, Chen HY, Kao LT, Hsieh TYJ, Ye RH, Lai SW, Chen JH, Ho CL*, <b>Lee CH*</b></p><p class="x">* 共同通訊作者</p><p class="d"><a href="https://doi.org/10.1200/OP-25-01390">到期刊頁面讀原文</a>，DOI 10.1200/OP-25-01390</p></div><div class="by"><img src="../images/team/cho-hao-lee.jpg" width="56" height="56" alt=""><div><b><a href="../#about">李卓豪 醫師</a></b><span>三軍總醫院血液腫瘤科，共同通訊作者（與 Ho CL 並列）</span></div></div>
   </header>
-
-  <!-- ============================== TL;DR ============================== -->
-  <div class="tldr">
-    <div class="lbl">TL;DR ・ 一段話結論</div>
-    <p>
-      FLAURA 早已奠定 osimertinib 優於第一代 EGFR-TKI(gefitinib、erlotinib),
-      但在臨床決策上,真正棘手的對手其實是 <strong>第二代不可逆 TKI(afatinib、dacomitinib)</strong> —— 在亞洲、在健保限制下,
-      第二代仍是許多病人的第一線。而「第一線就直接給 osimertinib」 vs「先打第二代、抗藥再換 osimertinib」哪個更好,
-      過去沒有直接的真實世界證據。我們用 TriNetX 1.6 億人資料、target trial emulation + 1:1 PSM(每組 777 人)直接比較,結果:
-      <strong>第一線 osimertinib OS 中位數 53.4 個月、第二代 33.2 個月(HR 0.618、E-value 2.618)</strong>;
-      Sequential therapy(第二代 → osimertinib)雖然能追平 OS,卻在第二代階段付出明顯更高的住院率、ICU 與感染負擔。
-      第一線 osimertinib 同時帶來顯著更低的住院/ICU/感染費用,粗算每千人省下 $5.73M,部分抵銷了藥費差。
-      <strong>結論:能用第一線就用第一線。</strong>
-    </p>
+</div>
+<div class="lead-fig"><div class="wrap grid"><div></div><figure class="fig"><p class="ttl">主要結果</p><p class="sub">第一線 osimertinib，對照第二代 EGFR-TKI；每組 777 人</p><div class="fp" style="--min:0.4;--max:1.4;--labw:13.2em"><div class="plot"><div class="est lo" style="--hr:0.618;--lo:0.522;--up:0.731"><span class="lab">全因死亡<small>中位存活 53.4 vs 33.2 個月</small></span><span class="trk" aria-hidden="true"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.62</b>(0.52–0.73)</span></div><div class="est lo" style="--hr:0.563;--lo:0.434;--up:0.731"><span class="lab">有腦轉移</span><span class="trk" aria-hidden="true"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.56</b>(0.43–0.73)</span></div><div class="est lo" style="--hr:0.796;--lo:0.629;--up:0.991"><span class="lab">無腦轉移</span><span class="trk" aria-hidden="true"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.80</b>(0.63–0.99)</span></div></div><div class="scale" aria-hidden="true"><i style="--v:0.4">0.4</i><i style="--v:0.6">0.6</i><i style="--v:0.8">0.8</i><i style="--v:1">1</i><span class="l">Osimertinib 較好</span><span class="r">第二代較好</span></div></div></figure></div></div>
+<div class="wrap grid main">
+  <details class="toc" open><summary>本文目錄</summary><nav aria-label="本文目錄"><a href="#s1">為什麼要做這個研究？</a><a href="#s2">研究設計：三條 study arms，共用同一套 PSM</a><a href="#s3">資料來源與分析流程</a><a href="#s4">主要發現</a><a href="#s5">臨床上要怎麼用這個結果</a><a href="#s6">方法學上的反思</a><a href="#s7">後續想做的事</a><a href="#refs">參考文獻</a></nav></details>
+  <div class="prose">
+<section aria-label="一段話結論" class="tldr"><h2>一段話結論</h2><p>FLAURA 早已奠定 osimertinib 優於第一代 EGFR-TKI（gefitinib、erlotinib），但在臨床決策上，真正棘手的對手其實是<strong>第二代不可逆 TKI（afatinib、dacomitinib）</strong>——在亞洲、在健保限制下，第二代仍是許多病人的第一線。而「第一線就直接給 osimertinib」vs「先打第二代、抗藥再換 osimertinib」哪個更好，過去沒有直接的真實世界證據。我們用 TriNetX 1.6 億人資料、target trial emulation + 1:1 PSM（每組 777 人）直接比較，結果：<strong>第一線 osimertinib OS 中位數 53.4 個月、第二代 33.2 個月（HR 0.618、E-value 2.618）</strong>；Sequential therapy（第二代 → osimertinib）雖然能追平 OS，卻在第二代階段付出明顯更高的住院率、ICU 與感染負擔。第一線 osimertinib 同時帶來顯著更低的住院/ICU/感染費用，粗算每千人省下 $5.73M，部分抵銷了藥費差。<strong>結論：能用第一線就用第一線。</strong></p></section><h2 id="s1">為什麼要做這個研究？<small lang="en">FLAURA settled the first-gen question. The hard fight is against second-gen.</small></h2><p>EGFR-mutant 非小細胞肺癌（NSCLC）是 NSCLC 裡最有故事的分子亞型——在亞洲族群，高達 <strong>50% 的 NSCLC 帶有 EGFR 驅動突變</strong>，西方族群也佔約 15%。從 gefitinib 上市以來的 20 年裡，EGFR-TKI 已經三度世代更替：第一代（gefitinib、erlotinib）、第二代不可逆（afatinib、dacomitinib）、第三代（osimertinib）。</p><p><strong>FLAURA 試驗</strong>已經奠定 osimertinib 在 PFS 與 OS 上都優於第一代 TKI（gefitinib / erlotinib）。但臨床決策的真正困難不在這裡。在亞洲、在健保給付限制下，第一線常被選擇的對手其實是<strong>第二代不可逆 TKI（afatinib、dacomitinib）</strong>——它們對 EGFR 與整個 ErbB family 都有不可逆共價鍵結，LUX-Lung、ARCHER-1050 在 ITT 群顯示優於 gefitinib，但代價是 dermatitis、diarrhea、paronychia 等廣譜毒性，臨床上常常需要 dose reduction。</p><p>過去缺的關鍵證據，是 <strong>head-to-head：第一線 osimertinib vs 第一線第二代 TKI</strong>。更現實的另一個問題是 sequential therapy——既然第二代抗藥之後常可以發生 T790M，理論上可以換 osimertinib，那<em class="term" lang="zh-Hant-TW">「便宜的先打，壞了再換貴的」</em>是否與「直接給第一線最好的」結局一樣？這在資源有限的醫療系統（包括台灣健保）是一個高度政策相關的問題。</p><p>還有第三個層次：<strong>經濟學</strong>。osimertinib 的藥費明顯高於第二代，但若它能換來更少住院、更少 ICU、更少嚴重感染，systemwide 看起來可能不見得貴。沒有人在真實世界裡好好回答過這個 trade-off。</p><aside class="note"><p class="hd">三個臨床問題，一個 study design 同時回答</p><ol>
+<li>第一線 osimertinib 直接對上第一線第二代 TKI，OS 差多少？</li>
+<li>Sequential（第二代 → osimertinib）能不能追平 OS？代價是什麼？</li>
+<li>每多花的藥費，是不是被住院/併發症的減少抵銷掉了一部分？</li>
+</ol></aside><h2 id="s2">研究設計：<wbr/>三條 study arms，<wbr/>共用同一套 PSM<small lang="en">Target-trial-emulation on TriNetX, with three nested comparisons</small></h2><p>整個研究實際上做了<strong>三層 study question</strong>，但都建立在同一個 target trial emulation 框架之上——protocol 清楚寫好、time zero 對齊、PSM 配變數一致、only different in the contrast definition。</p><div class="spec"><h3>本研究模擬的<wbr/>「目標試驗」</h3><dl><div><dt>Population</dt><dd>≥18 歲、轉移期（stage IV）EGFR-mutant NSCLC（ICD-10：C34.x + EGFR-mutation diagnostic code），診斷 2014/01/01–2025/02/12，index date 前 ≥30 天存活（避開 immortal time bias）</dd></div><div><dt>Intervention</dt><dd><code>Osimertinib</code>，第一線</dd></div><div><dt>Comparator</dt><dd><code>Afatinib</code> 或 <code>Dacomitinib</code>，第一線</dd></div><div><dt>Time zero</dt><dd>第一張 EGFR-TKI 處方；follow-up start = 治療啟動日（active comparator new-user）</dd></div><div><dt>Eligibility</dt><dd>無既往全身性抗癌治療；排除多重癌、嚴重 COPD/J43–J44、呼吸衰竭 J96、active CNS 症狀（seizure, cerebral edema, R56/G93.5/R40）</dd></div><div><dt>Primary outcome</dt><dd><strong>Overall survival（OS）</strong>，從診斷到全因死亡</dd></div><div><dt>Secondary outcomes</dt><dd>1、3、5 年 mortality；住院、ICU 入住、嚴重感染；dermatitis、paronychia、diarrhea、nausea、fatigue、thrombocytopenia、abnormal ECG、bradycardia、liver toxicity；後續使用的 novel targeted agents 與 platinum-pemetrexed；cost-offset</dd></div><div><dt>Analytic estimands</dt><dd>（1）<em class="term">As-started</em>（≥2 處方在 3 個月內，intention-to-treat 類比）為主要分析；（2）<em class="term">On-treatment</em>（≥12 處方在 6 個月內，per-protocol 類比）為敏感性分析</dd></div></dl></div><h3>三層比較，<wbr/>共用一套 PSM 流水線</h3><ul>
+<li><strong>主比較：第一線 osimertinib vs 第一線第二代 TKI</strong>（PSM 後每組 777 人）</li>
+<li><strong>Sequential 比較：第一線 osimertinib vs 第二代 → osimertinib 序列治療</strong>（PSM 後每組 156 人，評估 sequential 是否能追平 OS）</li>
+<li><strong>On-treatment 敏感性：</strong>要求 6 個月內 ≥12 筆 TKI 紀錄（PSM 後每組 364 人，避免曝險強度不足者稀釋效應）</li>
+</ul><h3>方法學細節</h3><ul>
+<li><strong>1:1 greedy nearest-neighbour PSM，無放回</strong>；covariates：年齡、性別、種族、BMI、共病（DM、HTN、IHD、HF、CKD、CNS metastases）、ECOG performance status（若可得）、prior medications</li>
+<li><strong>SMD &lt; 0.1</strong> 作為配對平衡標準（所有變項 post-PSM 均達標）</li>
+<li><strong>E-value</strong>（VanderWeele &amp; Ding 2017）量化未測量混淆對 HR 的最小威脅強度</li>
+<li><strong>Negative control outcomes</strong>：腎結石、膽結石、骨關節炎——與 EGFR-TKI 無合理因果關聯，用來反向驗證 PSM 是否殘餘混淆</li>
+<li><strong>多重 sensitivity analyses：</strong>（a）on-treatment per-protocol、（b）US-only subset、（c）era-restricted（2019 後 osimertinib 第一線核可後的時段）</li>
+<li><strong>Cost-offset analysis</strong>：住院、ICU、嚴重感染各自的 unit cost 引自發表文獻；ICER 加 ±30% sensitivity</li>
+</ul><aside class="note"><p class="hd">為什麼要寫成「三層比較」？</p><p>因為這三個問題在臨床上是緊密相連的——「第一線就用最好的」如果只是 OS 較好，健保不會輕易給付；但如果「sequential 也可以追平 OS，只是 toxicity 較重」，那資源論述就轉成「我們應該用第一線換 toxicity 的減免」。把三層 nested comparison 用同一套 PSM 流水線跑完，能讓決策者直接讀到一個 coherent answer。</p></aside><h2 id="s3">資料來源與分析流程<small lang="en">Data source and analytical pipeline</small></h2><p>TriNetX Research Network 涵蓋全球約 <strong>160,181,281 位</strong>去識別化病人。經過癌別、轉移狀態、prior anticancer therapy、嚴重共病、TKI 啟動時序等層層篩選後，得到 <strong>7,232 名 eligible 病人</strong>。其中第一線 osimertinib 1,693 人、第一線第二代 TKI（afatinib/dacomitinib）803 人，經過 1:1 PSM 之後<strong>每組 777 人</strong>進入 as-started 主要分析。</p><figure class="fig"><div class="flow"><div class="w"><p>TriNetX Research Network，全球 160,181,281 位病人，2014/01/01–2025/02/12<br/><small>排除 age &lt; 18、未確認轉移、雙重癌、prior anticancer、嚴重共病、未及時啟動 TKI 等</small></p><p class="n1">7,232 人符合條件</p></div><div aria-hidden="true" class="gap"><i></i><i></i></div><div class=""><p>Osimertinib，第一線</p><p class="s">第三代，mutant-selective；配對前，as-started</p><p class="n1">1,693 人</p></div><div class=""><p>第二代 EGFR-TKI，第一線</p><p class="s">afatinib / dacomitinib；配對前，as-started</p><p class="n1">803 人</p></div><div aria-hidden="true" class="gap"><i></i><i></i></div><div class="w m"><p><b>1:1 greedy nearest-neighbour PSM，無放回</b></p><p class="s">age、sex、race、BMI、DM、HTN、IHD、HF、CKD、CNS metastases、ECOG PS；所有變項 SMD &lt; 0.10</p></div><div aria-hidden="true" class="gap"><i></i><i></i></div><div class="f"><p>Osimertinib</p><p class="s">As-started 主要分析</p><p class="n1">777 人</p></div><div class="f b"><p>第二代 EGFR-TKI</p><p class="s">As-started 主要分析</p><p class="n1">777 人</p></div></div><p class="sub" style="margin-top:12px">On-treatment（per-protocol）每組 364 人；sequential 分析每組 156 人。As-started：3 個月內 ≥ 2 筆紀錄；on-treatment：6 個月內 ≥ 12 筆紀錄；sequential：第二代惡化後換用 osimertinib。</p><figcaption>圖 1　研究流程：從 TriNetX 全球網絡到 1:1 PSM 配對後的三層分析樣本<span lang="en">Figure 1. Cohort flow with target-trial-emulation PSM for first-line, on-treatment, and sequential cohorts</span></figcaption></figure><p>配對前差異主要落在<strong>種族（White 37.9% vs 17.2%、Asian 27.1% vs 42.5%）、性別（Female 66.2% vs 57.4%）、ECOG PS（0.2 vs 0.4）、腦轉移盛行率（15.3% vs 7.5%）</strong>——第二代 TKI 的使用者整體更年輕、體能稍差、有更多 Asian 比例（反映亞洲健保使用習慣與藥物可及性）。經過 1:1 PSM 後，<strong>每組 777 人</strong>，所有主要變項 SMD 均 &lt; 0.1：平均年齡 64 歲、女性 ~62%、Asian ~43%、腦轉移 ~6%、ECOG ~0.4。診斷到啟動 TKI 的中位時間兩組相似（27 vs 31 天）。</p><h2 id="s4">主要發現<small lang="en">Key findings — survival, toxicity, sequential, and economics</small></h2><div class="stat"><p class="big">HR 0.618</p><div><p class="hd">第一線 osimertinib vs 第二代 TKI：OS 中位數 53.4 vs 33.2 個月</p><p>以第二代為 reference，osimertinib 的 OS HR 為 0.618（95% CI 0.522–0.731, p &lt; 0.001）——相當於 <strong>38.2% 的相對死亡風險下降</strong>。E-value 2.618（下限 CI 3.241）——對未測量混淆 robust。</p></div></div><div class="stat"><p class="big long">53.4 vs 33.2</p><div><p class="hd">絕對的 20 個月生存差距</p><p>在 EGFR-mutant NSCLC 的真實世界，osimertinib 把 OS 中位數從 33 個月推到 53 個月。FLAURA 的 38.6 個月被超越，反映本研究排除最早 30 天死亡 + 2019 後 supportive care 的進步。</p></div></div><figure class="fig km-fig"><p class="ttl">整體存活率，1:1 配對後</p><p class="sub">橫軸為追蹤月數，每組 777 人；HR 0.618（95% CI 0.522–0.731），p &lt; 0.001</p><svg aria-label="Kaplan–Meier 存活曲線：osimertinib 中位存活 53.4 個月，第二代 EGFR-TKI 33.2 個月" class="wide" fill="#474a52" font-size="15" role="img" viewbox="0 0 760 452"><path d="M58 332.0H746" stroke="#686b74"></path><text text-anchor="end" x="48" y="337.0">0%</text><path d="M58 253.0H746" stroke="#dddee2"></path><text text-anchor="end" x="48" y="258.0">25%</text><path d="M58 174.0H746" stroke="#dddee2"></path><text text-anchor="end" x="48" y="179.0">50%</text><path d="M58 95.0H746" stroke="#dddee2"></path><text text-anchor="end" x="48" y="100.0">75%</text><path d="M58 16.0H746" stroke="#dddee2"></path><text text-anchor="end" x="48" y="21.0">100%</text><path d="M58.0 332v6" stroke="#686b74"></path><text text-anchor="middle" x="58.0" y="355">0</text><path d="M172.7 332v6" stroke="#686b74"></path><text text-anchor="middle" x="172.7" y="355">12</text><path d="M287.3 332v6" stroke="#686b74"></path><text text-anchor="middle" x="287.3" y="355">24</text><path d="M402.0 332v6" stroke="#686b74"></path><text text-anchor="middle" x="402.0" y="355">36</text><path d="M516.7 332v6" stroke="#686b74"></path><text text-anchor="middle" x="516.7" y="355">48</text><path d="M631.3 332v6" stroke="#686b74"></path><text text-anchor="middle" x="631.3" y="355">60</text><path d="M746.0 332v6" stroke="#686b74"></path><text text-anchor="middle" x="746.0" y="355">72</text><path d="M58 174.0H568.3V332M375.2 174.0V332" fill="none" stroke="#686b74" stroke-dasharray="3 4"></path><path d="M58.00 16.00H60.39V17.04H62.78V18.15H65.17V19.79H67.56V20.36H69.94V20.90H72.33V24.47H79.50V24.75H81.89V25.04H84.28V25.32H86.67V25.99H89.06V26.14H93.83V28.07H98.61V28.48H101.00V30.25H105.78V31.07H108.17V32.18H112.94V35.21H120.11V35.62H124.89V37.68H132.06V38.53H139.22V38.94H141.61V40.43H146.39V41.00H151.17V41.82H153.56V42.35H158.33V44.44H160.72V46.78H163.11V47.32H165.50V47.88H167.89V48.71H170.28V49.81H172.67V50.22H177.44V53.10H182.22V53.92H184.61V54.74H187.00V55.56H189.39V56.83H191.78V57.08H194.17V57.90H196.56V58.31H198.94V58.88H201.33V60.24H203.72V61.91H208.50V62.99H210.89V64.38H215.67V65.90H218.06V66.59H220.44V67.95H222.83V70.00H225.22V72.63H227.61V72.91H230.00V74.55H232.39V75.95H234.78V76.77H237.17V80.87H244.33V82.27H249.11V84.19H251.50V84.48H253.89V85.84H256.28V87.48H258.67V87.64H265.83V90.23H268.22V91.33H270.61V92.16H275.39V92.44H277.78V96.58H282.56V96.83H284.94V98.22H287.33V98.76H289.72V99.58H292.11V101.38H294.50V101.92H296.89V103.03H299.28V103.44H301.67V105.36H304.06V106.19H306.44V106.47H308.83V111.02H311.22V111.56H313.61V112.54H318.39V114.72H327.94V116.11H330.33V116.80H332.72V118.98H335.11V119.14H342.28V120.50H347.06V120.66H349.44V122.30H354.22V123.53H368.56V126.28H370.94V127.11H375.72V127.80H378.11V128.62H387.67V129.85H394.83V130.42H399.61V131.25H402.00V132.07H404.39V132.89H406.78V133.71H411.56V134.82H413.94V135.10H416.33V135.64H418.72V135.92H421.11V136.46H423.50V137.03H425.89V137.85H428.28V138.26H430.67V138.96H433.06V139.37H440.22V142.37H442.61V142.78H445.00V143.35H447.39V143.89H449.78V144.45H452.17V144.86H476.06V145.28H478.44V145.81H490.39V149.38H492.78V149.95H495.17V150.77H497.56V151.88H499.94V152.99H502.33V153.24H504.72V154.50H507.11V155.74H511.89V156.84H516.67V159.02H523.83V159.59H526.22V161.23H528.61V162.34H531.00V163.16H533.39V164.80H547.72V165.78H550.11V166.04H557.28V168.38H559.67V168.66H562.06V170.02H564.44V170.59H571.61V174.16H621.78V182.15H624.17V182.41H626.56V182.69H628.94V184.08H664.78V188.47H726.89V195.36H746.00V195.36H746.00" fill="none" stroke="#1b2d5b" stroke-width="2.6"></path><path d="M58.00 16.00H60.39V19.79H62.78V21.72H65.17V23.93H67.56V26.14H69.94V27.79H72.33V30.25H74.72V30.82H77.11V32.75H79.50V34.52H81.89V36.60H84.28V37.14H86.67V38.53H89.06V40.43H91.44V41.28H93.83V41.82H96.22V42.10H98.61V42.35H101.00V43.87H103.39V44.85H105.78V45.39H108.17V46.62H110.56V47.32H112.94V48.14H115.33V48.96H117.72V51.17H122.50V54.49H124.89V55.03H129.67V55.85H132.06V57.49H134.44V59.70H136.83V60.52H139.22V62.45H141.61V63.84H144.00V65.49H146.39V67.95H148.78V68.52H151.17V69.34H153.56V70.70H155.94V71.27H158.33V72.63H160.72V74.84H163.11V75.38H165.50V77.59H167.89V79.80H170.28V81.16H172.67V83.37H175.06V84.19H177.44V84.73H179.83V88.30H184.61V90.10H187.00V91.21H189.39V92.44H191.78V93.26H194.17V93.55H196.56V94.65H198.94V96.01H201.33V96.58H203.72V98.76H206.11V99.33H208.50V101.51H210.89V102.36H213.28V105.52H215.67V105.93H218.06V107.58H222.83V110.61H227.61V111.43H232.39V114.31H234.78V115.54H239.56V117.21H241.94V120.25H244.33V120.50H246.72V121.32H249.11V123.82H251.50V124.77H253.89V125.46H256.28V126.00H258.67V129.03H261.06V130.14H263.44V132.07H265.83V135.10H268.22V135.92H270.61V137.03H273.00V139.21H277.78V140.03H280.17V143.63H284.94V144.71H289.72V146.10H292.11V146.38H296.89V148.72H299.28V149.26H304.06V151.31H306.44V151.88H316.00V154.76H323.17V157.09H327.94V157.92H330.33V158.74H335.11V160.66H337.50V160.95H339.89V162.34H342.28V163.16H344.67V165.09H354.22V167.68H356.61V168.12H366.17V171.41H368.56V171.69H370.94V172.51H373.33V172.80H375.72V174.03H380.50V176.09H382.89V176.37H385.28V176.78H392.44V177.73H397.22V178.01H399.61V180.23H406.78V181.17H409.17V182.69H411.56V183.23H413.94V183.51H416.33V184.90H428.28V188.47H430.67V188.76H437.83V189.01H440.22V191.22H447.39V193.69H449.78V193.97H452.17V194.38H456.94V195.08H459.33V195.90H466.50V197.00H480.83V198.93H483.22V199.19H488.00V200.16H507.11V201.40H511.89V202.91H514.28V204.43H519.06V204.97H531.00V206.20H535.78V207.18H538.17V207.46H542.94V209.64H545.33V209.93H547.72V210.21H552.50V212.14H559.67V214.32H562.06V214.73H564.44V215.71H566.83V216.12H578.78V217.64H583.56V217.89H595.50V219.82H636.11V221.62H643.28V223.55H645.67V225.48H655.22V226.42H657.61V226.71H662.39V227.12H669.56V227.69H683.89V230.03H714.94V232.62H746.00V232.62H746.00" fill="none" stroke="#c53c58" stroke-width="2.6"></path><text fill="#1b2d5b" font-size="17" font-weight="600" x="316.0" y="98.2">Osimertinib，中位 53.4 個月</text><text fill="#a82b46" font-size="17" font-weight="600" x="96.2" y="205.6">第二代 TKI，中位 33.2 個月</text><text dy="0" text-anchor="end" visibility="hidden" x="746" y="355">月</text><text fill="#686b74" x="0" y="382">仍在追蹤的人數</text><text fill="#1b2d5b" text-anchor="middle" x="58.0" y="404">777</text><text fill="#1b2d5b" text-anchor="middle" x="172.7" y="404">349</text><text fill="#1b2d5b" text-anchor="middle" x="287.3" y="404">147</text><text fill="#1b2d5b" text-anchor="middle" x="402.0" y="404">71</text><text fill="#1b2d5b" text-anchor="middle" x="516.7" y="404">20</text><text fill="#1b2d5b" text-anchor="middle" x="631.3" y="404">5</text><text fill="#1b2d5b" text-anchor="middle" x="746.0" y="404">3</text><text fill="#a82b46" text-anchor="middle" x="58.0" y="425">777</text><text fill="#a82b46" text-anchor="middle" x="172.7" y="425">241</text><text fill="#a82b46" text-anchor="middle" x="287.3" y="425">144</text><text fill="#a82b46" text-anchor="middle" x="402.0" y="425">88</text><text fill="#a82b46" text-anchor="middle" x="516.7" y="425">47</text><text fill="#a82b46" text-anchor="middle" x="631.3" y="425">22</text><text fill="#a82b46" text-anchor="middle" x="746.0" y="425">7</text></svg><svg aria-label="Kaplan–Meier 存活曲線：osimertinib 中位存活 53.4 個月，第二代 EGFR-TKI 33.2 個月" class="tall" fill="#474a52" font-size="13" role="img" viewbox="0 0 360 400"><path d="M58 280.0H346" stroke="#686b74"></path><text text-anchor="end" x="48" y="285.0">0%</text><path d="M58 214.0H346" stroke="#dddee2"></path><text text-anchor="end" x="48" y="219.0">25%</text><path d="M58 148.0H346" stroke="#dddee2"></path><text text-anchor="end" x="48" y="153.0">50%</text><path d="M58 82.0H346" stroke="#dddee2"></path><text text-anchor="end" x="48" y="87.0">75%</text><path d="M58 16.0H346" stroke="#dddee2"></path><text text-anchor="end" x="48" y="21.0">100%</text><path d="M58.0 280v6" stroke="#686b74"></path><text text-anchor="middle" x="58.0" y="303">0</text><path d="M106.0 280v6" stroke="#686b74"></path><text text-anchor="middle" x="106.0" y="303">12</text><path d="M154.0 280v6" stroke="#686b74"></path><text text-anchor="middle" x="154.0" y="303">24</text><path d="M202.0 280v6" stroke="#686b74"></path><text text-anchor="middle" x="202.0" y="303">36</text><path d="M250.0 280v6" stroke="#686b74"></path><text text-anchor="middle" x="250.0" y="303">48</text><path d="M298.0 280v6" stroke="#686b74"></path><text text-anchor="middle" x="298.0" y="303">60</text><path d="M346.0 280v6" stroke="#686b74"></path><text text-anchor="middle" x="346.0" y="303">72</text><path d="M58 148.0H271.6V280M190.8 148.0V280" fill="none" stroke="#686b74" stroke-dasharray="3 4"></path><path d="M58.00 16.00H59.00V16.87H60.00V17.80H61.00V19.17H62.00V19.64H63.00V20.09H64.00V23.08H67.00V23.31H68.00V23.55H69.00V23.79H70.00V24.34H71.00V24.47H73.00V26.08H75.00V26.43H76.00V27.91H78.00V28.59H79.00V29.52H81.00V32.05H84.00V32.39H86.00V34.11H89.00V34.82H92.00V35.17H93.00V36.41H95.00V36.88H97.00V37.57H98.00V38.02H100.00V39.76H101.00V41.71H102.00V42.16H103.00V42.64H104.00V43.32H105.00V44.25H106.00V44.59H108.00V46.99H110.00V47.68H111.00V48.37H112.00V49.05H113.00V50.11H114.00V50.32H115.00V51.01H116.00V51.35H117.00V51.82H118.00V52.96H119.00V54.36H121.00V55.26H122.00V56.42H124.00V57.69H125.00V58.27H126.00V59.40H127.00V61.12H128.00V63.31H129.00V63.55H130.00V64.92H131.00V66.08H132.00V66.77H133.00V70.20H136.00V71.36H138.00V72.97H139.00V73.21H140.00V74.34H141.00V75.72H142.00V75.85H145.00V78.01H146.00V78.94H147.00V79.62H149.00V79.86H150.00V83.32H152.00V83.53H153.00V84.69H154.00V85.14H155.00V85.83H156.00V87.33H157.00V87.78H158.00V88.71H159.00V89.05H160.00V90.66H161.00V91.35H162.00V91.58H163.00V95.38H164.00V95.83H165.00V96.65H167.00V98.47H171.00V99.64H172.00V100.22H173.00V102.04H174.00V102.17H177.00V103.30H179.00V103.44H180.00V104.81H182.00V105.84H188.00V108.14H189.00V108.82H191.00V109.40H192.00V110.09H196.00V111.12H199.00V111.59H201.00V112.28H202.00V112.97H203.00V113.65H204.00V114.34H206.00V115.26H207.00V115.50H208.00V115.95H209.00V116.19H210.00V116.64H211.00V117.11H212.00V117.80H213.00V118.14H214.00V118.72H215.00V119.07H218.00V121.57H219.00V121.92H220.00V122.39H221.00V122.84H222.00V123.32H223.00V123.66H233.00V124.00H234.00V124.45H239.00V127.43H240.00V127.91H241.00V128.60H242.00V129.52H243.00V130.44H244.00V130.66H245.00V131.71H246.00V132.74H248.00V133.66H250.00V135.49H253.00V135.96H254.00V137.33H255.00V138.26H256.00V138.94H257.00V140.32H263.00V141.14H264.00V141.35H267.00V143.30H268.00V143.54H269.00V144.67H270.00V145.15H273.00V148.13H294.00V154.81H295.00V155.02H296.00V155.26H297.00V156.42H312.00V160.09H338.00V165.85H346.00V165.85H346.00" fill="none" stroke="#1b2d5b" stroke-width="2.6"></path><path d="M58.00 16.00H59.00V19.17H60.00V20.78H61.00V22.63H62.00V24.47H63.00V25.85H64.00V27.91H65.00V28.38H66.00V29.99H67.00V31.47H68.00V33.21H69.00V33.66H70.00V34.82H71.00V36.41H72.00V37.12H73.00V37.57H74.00V37.81H75.00V38.02H76.00V39.28H77.00V40.10H78.00V40.55H79.00V41.58H80.00V42.16H81.00V42.85H82.00V43.54H83.00V45.38H85.00V48.16H86.00V48.60H88.00V49.29H89.00V50.66H90.00V52.51H91.00V53.20H92.00V54.81H93.00V55.97H94.00V57.34H95.00V59.40H96.00V59.88H97.00V60.56H98.00V61.70H99.00V62.17H100.00V63.31H101.00V65.16H102.00V65.61H103.00V67.45H104.00V69.30H105.00V70.44H106.00V72.28H107.00V72.97H108.00V73.42H109.00V76.40H111.00V77.91H112.00V78.83H113.00V79.86H114.00V80.55H115.00V80.79H116.00V81.71H117.00V82.84H118.00V83.32H119.00V85.14H120.00V85.62H121.00V87.44H122.00V88.15H123.00V90.79H124.00V91.13H125.00V92.51H127.00V95.04H129.00V95.73H131.00V98.13H132.00V99.16H134.00V100.56H135.00V103.09H136.00V103.30H137.00V103.99H138.00V106.08H139.00V106.87H140.00V107.45H141.00V107.90H142.00V110.43H143.00V111.36H144.00V112.97H145.00V115.50H146.00V116.19H147.00V117.11H148.00V118.93H150.00V119.62H151.00V122.63H153.00V123.53H155.00V124.69H156.00V124.93H158.00V126.88H159.00V127.33H161.00V129.04H162.00V129.52H166.00V131.92H169.00V133.88H171.00V134.56H172.00V135.25H174.00V136.86H175.00V137.10H176.00V138.26H177.00V138.94H178.00V140.56H182.00V142.72H183.00V143.09H187.00V145.84H188.00V146.07H189.00V146.76H190.00V147.00H191.00V148.03H193.00V149.74H194.00V149.98H195.00V150.32H198.00V151.12H200.00V151.35H201.00V153.20H204.00V153.99H205.00V155.26H206.00V155.71H207.00V155.95H208.00V157.11H213.00V160.09H214.00V160.33H217.00V160.54H218.00V162.39H221.00V164.45H222.00V164.68H223.00V165.03H225.00V165.61H226.00V166.30H229.00V167.22H235.00V168.83H236.00V169.04H238.00V169.86H246.00V170.89H248.00V172.16H249.00V173.42H251.00V173.87H256.00V174.90H258.00V175.72H259.00V175.96H261.00V177.78H262.00V178.02H263.00V178.25H265.00V179.86H268.00V181.69H269.00V182.03H270.00V182.85H271.00V183.19H276.00V184.46H278.00V184.67H283.00V186.28H300.00V187.78H303.00V189.40H304.00V191.01H308.00V191.80H309.00V192.04H311.00V192.38H314.00V192.85H320.00V194.81H333.00V196.97H346.00V196.97H346.00" fill="none" stroke="#c53c58" stroke-width="2.6"></path><text fill="#1b2d5b" font-size="15" font-weight="600" x="178.0" y="79.4">Osimertinib</text><text fill="#a82b46" font-size="15" font-weight="600" x="72.0" y="200.8">第二代 TKI</text><text fill="#1b2d5b" x="178.0" y="97.4">中位 53.4 個月</text><text fill="#a82b46" x="72.0" y="218.8">中位 33.2 個月</text><text dy="0" text-anchor="end" visibility="hidden" x="346" y="303">月</text><text fill="#686b74" x="0" y="330">仍在追蹤的人數</text><text fill="#1b2d5b" text-anchor="middle" x="58.0" y="352">777</text><text fill="#1b2d5b" text-anchor="middle" x="106.0" y="352">349</text><text fill="#1b2d5b" text-anchor="middle" x="154.0" y="352">147</text><text fill="#1b2d5b" text-anchor="middle" x="202.0" y="352">71</text><text fill="#1b2d5b" text-anchor="middle" x="250.0" y="352">20</text><text fill="#1b2d5b" text-anchor="middle" x="298.0" y="352">5</text><text fill="#1b2d5b" text-anchor="middle" x="346.0" y="352">3</text><text fill="#a82b46" text-anchor="middle" x="58.0" y="373">777</text><text fill="#a82b46" text-anchor="middle" x="106.0" y="373">241</text><text fill="#a82b46" text-anchor="middle" x="154.0" y="373">144</text><text fill="#a82b46" text-anchor="middle" x="202.0" y="373">88</text><text fill="#a82b46" text-anchor="middle" x="250.0" y="373">47</text><text fill="#a82b46" text-anchor="middle" x="298.0" y="373">22</text><text fill="#a82b46" text-anchor="middle" x="346.0" y="373">7</text></svg><figcaption>圖 2　Kaplan–Meier 存活曲線：第一線 osimertinib（深藍）明顯高於第二代 TKI（紅），中位存活相差 20 個月。曲線依論文圖 2B 重新繪製。<span lang="en">Figure 2. Kaplan–Meier overall survival after 1:1 propensity score matching, redrawn from Fig 2B of the paper.</span></figcaption></figure><h3>住院、<wbr/>ICU、<wbr/>嚴重感染：<wbr/>三個面向都顯著較少</h3><div class="scroll"><table class="c5" style="--tw:560px">
+<thead>
+<tr>
+<th scope="col">結果（以第二代為 reference）</th>
+<th class="n" scope="col">2nd-gen</th>
+<th class="n" scope="col">Osim.</th>
+<th class="n" scope="col">RR / HR (95% CI)</th>
+<th class="n" scope="col">p</th>
+</tr>
+</thead>
+<tbody>
+<tr><th class="grp" colspan="5" scope="colgroup">主要結果</th></tr>
+<tr><td>Overall survival (median, months)</td><td class="n">33.2</td><td class="n">53.4</td><td class="n"><strong>HR 0.618 <span class="nw">(0.522–0.731)</span></strong></td><td class="n">&lt;0.001</td></tr>
+<tr><th class="grp" colspan="5" scope="colgroup">特定時間點死亡率</th></tr>
+<tr><td>1-year mortality</td><td class="n">18.8%</td><td class="n">9.9%</td><td class="n">RR 0.53 <span class="nw">(0.43–0.63)</span></td><td class="n">&lt;0.001</td></tr>
+<tr><td>3-year mortality</td><td class="n">37.8%</td><td class="n">24.7%</td><td class="n">RR 0.65 <span class="nw">(0.57–0.76)</span></td><td class="n">&lt;0.001</td></tr>
+<tr><td>5-year mortality</td><td class="n">42.5%</td><td class="n">28.2%</td><td class="n">RR 0.66 <span class="nw">(0.57–0.78)</span></td><td class="n">&lt;0.001</td></tr>
+<tr><th class="grp" colspan="5" scope="colgroup">健保利用</th></tr>
+<tr><td>Hospitalization</td><td class="n">57.3%</td><td class="n">46.2%</td><td class="n"><strong>RR 0.81 <span class="nw">(0.71–0.93)</span></strong></td><td class="n">0.003</td></tr>
+<tr><td>ICU admission</td><td class="n">5.5%</td><td class="n">3.2%</td><td class="n"><strong>RR 0.58 <span class="nw">(0.47–0.76)</span></strong></td><td class="n">0.006</td></tr>
+<tr><td>Severe infection</td><td class="n">37.2%</td><td class="n">25.4%</td><td class="n"><strong>RR 0.68 <span class="nw">(0.58–0.82)</span></strong></td><td class="n">&lt;0.001</td></tr>
+<tr><th class="grp" colspan="5" scope="colgroup">毒性（機轉差異反映）</th></tr>
+<tr><td>Dermatitis</td><td class="n">12.7%</td><td class="n">9.3%</td><td class="n">RR 0.73 <span class="nw">(0.61–0.89)</span></td><td class="n">—</td></tr>
+<tr><td>Paronychia</td><td class="n">3.9%</td><td class="n">6.8%</td><td class="n">RR 1.77 <span class="nw">(1.43–2.19)</span></td><td class="n">—</td></tr>
+<tr><td>Thrombocytopenia</td><td class="n">4.4%</td><td class="n">11.5%</td><td class="n">RR 2.22 <span class="nw">(1.98–2.45)</span></td><td class="n">—</td></tr>
+<tr><td>Abnormal ECG</td><td class="n">3.3%</td><td class="n">7.3%</td><td class="n">RR 2.19 <span class="nw">(1.86–2.55)</span></td><td class="n">—</td></tr>
+<tr><td>Fatigue</td><td class="n">6.6%</td><td class="n">12.2%</td><td class="n">RR 1.86 <span class="nw">(1.34–2.58)</span></td><td class="n">—</td></tr>
+<tr><td>Overall AE rate</td><td class="n">58.6%</td><td class="n">57.4%</td><td class="n">RR 0.98 <span class="nw">(0.91–1.06)</span></td><td class="n">0.622</td></tr>
+</tbody>
+</table></div><p><strong>毒性 profile 反映 mechanism。</strong>第二代是廣譜 ErbB family 不可逆抑制，所以 wild-type EGFR 在皮膚上被打到 → dermatitis 多 28%；osimertinib 是 mutant-selective，皮膚毒性少很多，但反而出現較多 <strong>thrombocytopenia（機轉與 megakaryocyte 上的 EGFR signalling 相關）、abnormal ECG / QTc 延長、fatigue、paronychia</strong>。<em class="term" lang="zh-Hant-TW">Overall AE rate 兩組相當（57.4% vs 58.6%），關鍵是「哪一種毒性會升級成 hospitalization」</em>——而這正是 osimertinib 贏的地方：嚴重感染少 32%、ICU 少 42%、住院少 19%。</p><h3>Subgroup：<wbr/>腦轉移族群效應最強</h3><figure class="fig"><div class="fp" style="--min:0.3;--max:1.8"><div class="plot"><p class="g">腦轉移</p><div class="est lo" style="--hr:0.563;--lo:0.434;--up:0.731"><span class="lab">有腦轉移<small>比沒有腦轉移的族群更強</small></span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.563</b> (0.434–0.731)</span></div><div class="est lo" style="--hr:0.796;--lo:0.629;--up:0.991"><span class="lab">無腦轉移<small>仍顯著但效應較小</small></span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.796</b> (0.629–0.991)</span></div><p class="g">性別</p><div class="est lo" style="--hr:0.502;--lo:0.382;--up:0.661"><span class="lab">男性</span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.502</b> (0.382–0.661)</span></div><div class="est lo" style="--hr:0.694;--lo:0.555;--up:0.867"><span class="lab">女性</span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.694</b> (0.555–0.867)</span></div><p class="g">種族</p><div class="est lo" style="--hr:0.459;--lo:0.325;--up:0.648"><span class="lab">White</span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.459</b> (0.325–0.648)</span></div><div class="est lo" style="--hr:0.587;--lo:0.443;--up:0.778"><span class="lab">Asian</span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.587</b> (0.443–0.778)</span></div><p class="g">年齡</p><div class="est lo" style="--hr:0.657;--lo:0.451;--up:0.957"><span class="lab">≥ 80 歲<small>高齡仍顯著</small></span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.657</b> (0.451–0.957)</span></div><p class="g">比較藥物</p><div class="est lo" style="--hr:0.71;--lo:0.597;--up:0.844"><span class="lab">對 afatinib</span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.710</b> (0.597–0.844)</span></div><div class="est ns" style="--hr:0.755;--lo:0.354;--up:1.612"><span class="lab">對 dacomitinib<small>未達顯著，n = 49</small></span><span aria-hidden="true" class="trk"><span class="ci"></span><span class="pt"></span></span><span class="val"><b>0.755</b> (0.354–1.612)</span></div></div><div aria-hidden="true" class="scale"><i style="--v:0.3">0.3</i><i style="--v:0.5">0.5</i><i style="--v:0.75">0.75</i><i style="--v:1">1</i><i style="--v:1.5">1.5</i><span class="l">Osimertinib 較好</span><span class="r">第二代較好</span></div></div></figure><p><strong>腦轉移族群得益最多</strong>跟 osimertinib 的 blood-brain barrier penetration 大幅優於第二代的臨床前證據完全對得上。加上 EGFR-mutant NSCLC 有相當高的 occult CNS disease 比例，這個 subgroup 結果支持<em class="term" lang="zh-Hant-TW">「即便沒有確診腦轉移，也可優先選 osimertinib」</em>的臨床慣例。</p><h3>Sequential therapy：<wbr/>OS 追平，<wbr/>但代價在 toxicity</h3><p>Sequential cohort（2nd-gen → osimertinib upon progression，PSM 後每組 156 人）的 OS 跟 first-line osimertinib 幾乎一樣：<strong>52.1 vs 53.4 個月，HR 0.929（0.658–1.311），p = 0.651</strong>。但 sequential 的代價，是在第二代階段付出明顯更高的 toxicity 負擔：</p><div class="scroll"><table class="c4" style="--tw:500px">
+<thead>
+<tr><th scope="col">Toxicity / utilisation (during 2nd-gen phase)</th><th class="n" scope="col">Sequential</th><th class="n" scope="col">First-line osim.</th><th class="n" scope="col">差異</th></tr>
+</thead>
+<tbody>
+<tr><td>Dermatitis</td><td class="n">12.8%</td><td class="n">9.0%</td><td class="n">+3.8 <span class="nw">個百分點</span></td></tr>
+<tr><td>Hospitalization</td><td class="n">57.1%</td><td class="n">46.2%</td><td class="n">+10.9 <span class="nw">個百分點</span></td></tr>
+<tr><td>Severe infection</td><td class="n">37.2%</td><td class="n">25.6%</td><td class="n">+11.6 <span class="nw">個百分點</span></td></tr>
+</tbody>
+</table></div><p>這個發現重新定義了 sequential vs first-line 的辯論：<strong>當 OS 一樣時，問題就轉成「要不要讓病人多承擔一次毒性的代價」</strong>。對緩和性目的的轉移性疾病而言，這個答案在臨床上很清楚——能用第一線就用第一線。</p><h3>經濟學：<wbr/>省下來的健保利用，<wbr/>抵掉部分藥費</h3><p>Cost-offset analysis 顯示：雖然 osimertinib 藥費較高，但因為住院少 19%、ICU 少 42%、感染少 32%，<strong>每千名病人省下約 $5.73 million 的健保利用成本</strong>，部分抵銷藥物採購成本差。這個分析還沒有納入間接成本（productivity loss、caregiver burden、long-term complications），所以實際的 systemwide 經濟效益可能還被低估。對健保決策者來說，這個 framing 比單看「osimertinib 比較貴」更接近 societal-level 真相。</p><h3>方法學 robustness：<wbr/>E-value、<wbr/>negative controls、<wbr/>敏感性分析</h3><ul>
+<li><strong>E-value 2.618（主結果）、3.241（下限 CI）</strong>——任何未測量混淆要同時跟 treatment 與 mortality 關聯 RR ≥ 2.6 才能推翻結論，屬於 strong robust</li>
+<li><strong>Negative control outcomes</strong>：腎結石（RR 0.86）、膽結石（RR 0.87）、骨關節炎（RR 0.77）——全部接近 1.0，反向支持 PSM 後殘餘混淆有限</li>
+<li><strong>On-treatment per-protocol（364/組）</strong>：Median OS 66.7 vs 52.4 個月，HR 0.67（0.51–0.88）——維持顯著</li>
+<li><strong>US-only subset（143/組）</strong>：HR 0.78（0.55–1.11），directional consistent 但因樣本小未達顯著</li>
+<li><strong>Era-restricted（2019 以後，osim 第一線核可後）</strong>：HR 0.659（0.570–0.762）——顯示在當代治療氛圍下效應一致</li>
+</ul><h2 id="s5">臨床上要怎麼用這個結果<small lang="en">How I changed my practice after this</small></h2><p>這篇研究讓我在門診對 EGFR-mutant NSCLC 的決策有幾個更清楚的支點：</p><ul>
+<li><strong>新診斷的轉移性 EGFR-mutant NSCLC，只要 osimertinib 可及，直接給第一線。</strong>OS 33.2 → 53.4 個月、20 個月的絕對差距，加上 19% 住院、42% ICU、32% 嚴重感染的減少，這已經不是「同效不同毒」的權衡，而是 osimertinib 在效果、安全、整體醫療負擔都全面領先。</li>
+<li><strong>不要把「先打便宜的、抗藥再換貴的」當成 cost-saving 的合理 default。</strong>Sequential 雖然能追平 OS，但病人要多承擔一次第二代 TKI 的毒性——住院多 11 個百分點、嚴重感染多 12 個百分點。在 palliative-intent setting，這是不必要的痛苦。</li>
+<li><strong>有腦轉移或腦轉風險高（腺癌、女性、never-smoker、年輕）的病人，osimertinib 訊號最強（HR 0.563）。</strong>CNS penetration 是 osimertinib 機轉上的天生優勢，occult CNS disease 在 EGFR-mutant NSCLC 是常態。即便還沒影像確診腦轉，我傾向把這個 indication 寫進來說服 reviewer / payer。</li>
+<li><strong>Osimertinib 不是無毒。</strong>要主動監測 <strong>QTc、血小板、ECG 變化、慢性疲勞</strong>。Baseline ECG + monthly during first 3 months，thrombocytopenia 在我們的資料裡比 FLAURA 報的還高（11.5%），對有 antiplatelet / anticoagulant 的病人特別要留意。Paronychia 雖然較輕，但對日常生活品質影響大，提早衛教局部處理可以避免感染升級。</li>
+<li><strong>把「省下的住院費用」放進健保論述。</strong>每千人 $5.73M 的健保利用節省是有力 framing——對 payer/HTA 是 systemwide 角度，對 oncologist 是「我幫病人省了一次 ICU、避免了 thrombocytopenia 升級成出血住院」這種具象的臨床語言。</li>
+<li><strong>Postprogression treatment 的觀察：platinum-pemetrexed 啟用較少（23.9% vs 32.1%）且較晚（69.2 vs 42.5 個月），</strong>對病人 toxicity timeline 是好事。Novel targeted agents（amivantamab、sacituzumab tirumotecan、datopotamab deruxtecan、ivonescimab）的使用率兩組相當（4.8% vs 4.5%），目前還不是 EGFR-mutant NSCLC 的主流。</li>
+</ul><p>這份研究在亞洲族群（占 44%）的訊號是一致的，所以對台灣的 EGFR-mutant NSCLC 病人來說，可以直接 inform 臨床決策——不需要等 ethnic-specific trial 再下結論。</p><h2 id="s6">方法學上的反思<small lang="en">Where this study could be challenged</small></h2><ol class="doubts"><li><div><h3>EGFR mutation subtype 在 TriNetX 是隱形變項</h3><p><em class="term">Exon 19 deletion vs L858R</em> 對 TKI sensitivity 不同，L858R 的 osimertinib 效應通常較弱，而 LUX-Lung 6 顯示 afatinib 對 exon 19 deletion 反而比較好。我們的資料庫沒有 structured field 抓得到 mutation subtype，所以無法做 stratified analysis。如果兩組 mutation subtype 分佈差很多，可能會放大或縮小真實的 treatment effect。用台灣本土 EGFR 突變登錄資料補強，是後續優先方向。</p></div></li><li><div><h3>Dose reduction &amp; treatment duration 無法精確 captured</h3><p>第二代 TKI 在臨床上很常因為 toxicity 做 dose reduction（afatinib 40 → 30 → 20 mg/day），adherence 對 efficacy 影響大；但 TriNetX 的處方紀錄無法直接看到「實際吃進去的劑量」。On-treatment（≥12 records / 6 mo）為 per-protocol proxy 部分減輕這個問題，但仍是粗略 surrogate。</p></div></li><li><div><h3>Immortal time bias 的處理夠不夠？</h3><p>我們要求 ≥30 天存活、≥2 處方在 3 個月內（as-started），follow-up start 與 treatment initiation 對齊。Sequential cohort 的設計多了一層複雜度——「從第二代開始 follow up 跟從第二代換到 osimertinib 才開始 follow」會給出完全不同的 estimate。論文中採取的是 from 2nd-gen initiation，跟 first-line osimertinib 從 osim initiation 對齊，這個對齊方式對 sequential arm 是相對 conservative，真實的 sequential disadvantage 可能比我們呈現的更大。</p></div></li><li><div><h3>Economic analysis 的數字是估計，<wbr/>不是 measurement</h3><p>我們用的是 published unit cost 而非實際 TriNetX 內的成本資料，所以 $5.73M / 1,000 patients 是 estimate，而非 administratively-derived true cost。Cost 在不同醫療系統（私營 vs 公營、台灣健保 vs 美國 commercial）差距很大，所以這個數字在跨國 framing 時要重新校準。但 hospitalization-day reduction、ICU-day reduction、severe-infection reduction 這些 utilization metrics 是可以直接 carry over 的。</p></div></li><li><div><h3>與 FLAURA 的 cross-validation</h3><p>FLAURA（osim vs gefitinib/erlotinib）median OS 38.6 個月，我們的 osim 53.4 個月。這個差距能用三個面向解釋：（1）我們的 inclusion 要求 ≥30 天存活 + ≥2 處方/3 個月，排除最危重病人；（2）2014–2025 的觀察期跨越了 supportive care、postprogression therapy 的進步；（3）我們的族群有 44% Asian（EGFR-mutant 對 TKI 反應較好）。重點是 osimertinib vs 2nd-gen 的<strong>相對</strong>差距（HR 0.618）穩定可靠，而 absolute median OS 在 generalisation 時要小心。</p></div></li></ol><p>簡單講：這個研究在<strong>真實世界 EGFR-mutant NSCLC 證據缺口上補了三個面向——head-to-head 對第二代、sequential 取捨、健保利用經濟學</strong>。但它仍是 observational evidence，EGFR mutation subtype 是最重要的 unmeasured confounder。作為 first-line 決策的補強證據合理，但 mutation-specific 的決策仍應以分子病理為核心。</p><h2 id="s7">後續想做的事<small lang="en">Where this line of work goes next</small></h2><ul>
+<li><strong>台灣本土資料 + EGFR 突變登錄驗證</strong>：用健保 + 癌登 + 各家醫院 NGS 資料聯動，做 mutation subtype-stratified comparative analysis，特別是 L858R subgroup 是否仍 favour osimertinib</li>
+<li><strong>Cost-effectiveness 國產化分析</strong>：用台灣健保 unit cost 重新跑 cost-offset，提供本地 HTA / 健保署參考的證據</li>
+<li><strong>Quality of life 的觀察</strong>：與 PRO-CTCAE / EORTC QLQ-C30 整合，看 osimertinib 在「症狀負擔」上的真實感受</li>
+<li><strong>Combination osimertinib 的真實世界比較</strong>：FLAURA2（osim + chemo）、MARIPOSA（amivantamab + lazertinib）在 RCT 已經有 PFS 訊號，但 toxicity-vs-benefit trade-off 在 RWE 仍未驗證</li>
+<li><strong>Resistance pattern 的後續比較</strong>：第一線 osimertinib 抗藥 → on-target（C797S）vs off-target（MET amp, HER2 amp）的分佈在真實世界是不是與 trial 描述一致</li>
+</ul><div class="end"><h3>對這個方法或結果有興趣討論？</h3><p>歡迎透過<a href="../index.html#contact">聯繫頁</a>來信，或從 <a href="https://doi.org/10.1200/OP-25-01390">JCO Oncology Practice 期刊頁</a>取得全文（ASCO 訂閱）。</p></div>
+<section class="refs"><h2 id="refs">參考文獻</h2><ol lang="en">
+<li><strong>Chen PH</strong>, Jhou HJ, Chang WC, Chen HY, Kao LT, Hsieh TYJ, Ye RH, Lai SW, Chen JH, Ho CL, <strong>Lee CH</strong>. Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation Epidermal Growth Factor Receptor-Tyrosine Kinase Inhibitors in Metastatic EGFR-Mutant Non–Small Cell Lung Cancer. <em>JCO Oncology Practice</em>. 2026 May 6 [Epub ahead of print]. <strong>(本研究)</strong></li>
+<li>Soria JC, Ohe Y, Vansteenkiste J, et al. Osimertinib in Untreated EGFR-Mutated Advanced Non-Small-Cell Lung Cancer (FLAURA). <em>N Engl J Med</em>. 2018;378(2):113–125.</li>
+<li>Ramalingam SS, Vansteenkiste J, Planchard D, et al. Overall Survival with Osimertinib in Untreated, EGFR-Mutated Advanced NSCLC. <em>N Engl J Med</em>. 2020;382(1):41–50.</li>
+<li>Wu YL, Cheng Y, Zhou X, et al. Dacomitinib versus Gefitinib as First-Line Treatment for Patients with EGFR-Mutation-Positive Non-Small-Cell Lung Cancer (ARCHER 1050). <em>Lancet Oncol</em>. 2017;18(11):1454–1466.</li>
+<li>Park K, Tan EH, O'Byrne K, et al. Afatinib versus Gefitinib as First-Line Treatment of Patients with EGFR-Mutation-Positive Non-Small-Cell Lung Cancer (LUX-Lung 7). <em>Lancet Oncol</em>. 2016;17(5):577–589.</li>
+<li>Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. <em>Am J Epidemiol</em>. 2016;183(8):758–764.</li>
+<li>VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. <em>Ann Intern Med</em>. 2017;167(4):268–274.</li>
+<li>Reungwetwattana T, Nakagawa K, Cho BC, et al. CNS Response to Osimertinib versus Standard EGFR Tyrosine Kinase Inhibitors in FLAURA. <em>J Clin Oncol</em>. 2018;36(33):3290–3297.</li>
+<li>Planchard D, Jänne PA, Cheng Y, et al. Osimertinib with or without Chemotherapy in EGFR-Mutated Advanced NSCLC (FLAURA2). <em>N Engl J Med</em>. 2023;389(21):1935–1948.</li>
+<li>Cho BC, Lu S, Felip E, et al. Amivantamab plus Lazertinib in Previously Untreated EGFR-Mutated Advanced NSCLC (MARIPOSA). <em>N Engl J Med</em>. 2024;391(16):1486–1498.</li>
+</ol></section>
+<section class="talk" id="talk" hidden><h2>留言討論</h2><p>歡迎留言提問或分享你的看法。輸入暱稱即可留言，不需註冊任何帳號。為避免垃圾留言，留言會經過審核後顯示。</p><div id="cusdis_thread" data-host="https://cusdis.com" data-theme="light" data-page-id="2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki" data-page-url="https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html" data-page-title="第一線 Osimertinib 真的比第二代 EGFR-TKI 好嗎？"></div></section>
   </div>
-
-  <!-- ============================== 1. Motivation ============================== -->
-  <section>
-    <div class="section-num">§ 01 ・ Motivation</div>
-    <h2>
-      為什麼要做這個研究?
-      <span class="en">FLAURA settled the first-gen question. The hard fight is against second-gen.</span>
-    </h2>
-
-    <p>
-      EGFR-mutant 非小細胞肺癌(NSCLC)是 NSCLC 裡最有故事的分子亞型 —— 在亞洲族群,
-      高達 <strong>50% 的 NSCLC 帶有 EGFR 驅動突變</strong>,西方族群也佔約 15%。從 gefitinib 上市以來的 20 年裡,
-      EGFR-TKI 已經三度世代更替:第一代(gefitinib、erlotinib)、第二代不可逆(afatinib、dacomitinib)、第三代(osimertinib)。
-    </p>
-
-    <p>
-      <strong>FLAURA 試驗</strong>已經奠定 osimertinib 在 PFS 與 OS 上都優於第一代 TKI(gefitinib / erlotinib)。
-      但臨床決策的真正困難不在這裡。在亞洲、在健保給付限制下,第一線常被選擇的對手其實是
-      <strong>第二代不可逆 TKI(afatinib、dacomitinib)</strong> —— 它們對 EGFR 與整個 ErbB family 都有不可逆共價鍵結,
-      LUX-Lung、ARCHER-1050 在 ITT 群顯示優於 gefitinib,但代價是 dermatitis、diarrhea、paronychia 等廣譜毒性,
-      臨床上常常需要 dose reduction。
-    </p>
-
-    <p>
-      過去缺的關鍵證據,是 <strong>head-to-head:第一線 osimertinib vs 第一線第二代 TKI</strong>。
-      更現實的另一個問題是 sequential therapy —— 既然第二代抗藥之後常可以發生 T790M,理論上可以換 osimertinib,
-      那 <em class="term">「便宜的先打,壞了再換貴的」</em> 是否與「直接給第一線最好的」結局一樣?
-      這在資源有限的醫療系統(包括台灣健保)是一個高度政策相關的問題。
-    </p>
-
-    <p>
-      還有第三個層次:<strong>經濟學</strong>。osimertinib 的藥費明顯高於第二代,但若它能換來更少住院、更少 ICU、更少嚴重感染,
-      systemwide 看起來可能不見得貴。沒有人在真實世界裡好好回答過這個 trade-off。
-    </p>
-
-    <div class="aside">
-      <strong>三個臨床問題,一個 study design 同時回答</strong>
-      <ol style="margin-top:8px;margin-bottom:0">
-        <li>第一線 osimertinib 直接對上第一線第二代 TKI,OS 差多少?</li>
-        <li>Sequential(第二代 → osimertinib)能不能追平 OS?代價是什麼?</li>
-        <li>每多花的藥費,是不是被住院/併發症的減少抵銷掉了一部分?</li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============================== 2. Study Design ============================== -->
-  <section>
-    <div class="section-num">§ 02 ・ Study Design</div>
-    <h2>
-      研究設計:三條 study arms,共用同一套 PSM
-      <span class="en">Target-trial-emulation on TriNetX, with three nested comparisons</span>
-    </h2>
-
-    <p>
-      整個研究實際上做了 <strong>三層 study question</strong>,但都建立在同一個 target trial emulation 框架之上 ——
-      protocol 清楚寫好、time zero 對齊、PSM 配變數一致、only different in the contrast definition。
-    </p>
-
-    <div class="method-box">
-      <h4>本研究模擬的「目標試驗」</h4>
-      <dl>
-        <dt>Population</dt>
-        <dd>≥18 歲、轉移期(stage IV)EGFR-mutant NSCLC(ICD-10:C34.x + EGFR-mutation diagnostic code),診斷 2014/01/01–2025/02/12,index date 前 ≥30 天存活(避開 immortal time bias)</dd>
-        <dt>Intervention</dt>
-        <dd><code>Osimertinib</code>,第一線</dd>
-        <dt>Comparator</dt>
-        <dd><code>Afatinib</code> 或 <code>Dacomitinib</code>,第一線</dd>
-        <dt>Time zero</dt>
-        <dd>第一張 EGFR-TKI 處方;follow-up start = 治療啟動日(active comparator new-user)</dd>
-        <dt>Eligibility</dt>
-        <dd>無既往全身性抗癌治療;排除多重癌、嚴重 COPD/J43–J44、呼吸衰竭 J96、active CNS 症狀(seizure, cerebral edema, R56/G93.5/R40)</dd>
-        <dt>Primary outcome</dt>
-        <dd><strong>Overall survival(OS)</strong>,從診斷到全因死亡</dd>
-        <dt>Secondary outcomes</dt>
-        <dd>1、3、5 年 mortality;住院、ICU 入住、嚴重感染;dermatitis、paronychia、diarrhea、nausea、fatigue、thrombocytopenia、abnormal ECG、bradycardia、liver toxicity;後續使用的 novel targeted agents 與 platinum-pemetrexed;cost-offset</dd>
-        <dt>Analytic estimands</dt>
-        <dd>(1) <em class="term">As-started</em>(≥2 處方在 3 個月內,intention-to-treat 類比)為主要分析;(2) <em class="term">On-treatment</em>(≥12 處方在 6 個月內,per-protocol 類比)為敏感性分析</dd>
-      </dl>
-    </div>
-
-    <h3>三層比較,共用一套 PSM 流水線</h3>
-    <ul>
-      <li><strong>主比較:第一線 osimertinib vs 第一線第二代 TKI</strong>(PSM 後每組 777 人)</li>
-      <li><strong>Sequential 比較:第一線 osimertinib vs 第二代 → osimertinib 序列治療</strong>(PSM 後每組 156 人,評估 sequential 是否能追平 OS)</li>
-      <li><strong>On-treatment 敏感性:</strong>要求 6 個月內 ≥12 筆 TKI 紀錄(PSM 後每組 364 人,避免曝險強度不足者稀釋效應)</li>
-    </ul>
-
-    <h3>方法學細節</h3>
-    <ul>
-      <li><strong>1:1 greedy nearest-neighbour PSM,無放回</strong>;covariates:年齡、性別、種族、BMI、共病(DM、HTN、IHD、HF、CKD、CNS metastases)、ECOG performance status(若可得)、prior medications</li>
-      <li><strong>SMD &lt; 0.1</strong> 作為配對平衡標準(所有變項 post-PSM 均達標)</li>
-      <li><strong>E-value</strong>(VanderWeele &amp; Ding 2017)量化未測量混淆對 HR 的最小威脅強度</li>
-      <li><strong>Negative control outcomes</strong>:腎結石、膽結石、骨關節炎 —— 與 EGFR-TKI 無合理因果關聯,用來反向驗證 PSM 是否殘餘混淆</li>
-      <li><strong>多重 sensitivity analyses:</strong>(a) on-treatment per-protocol、(b) US-only subset、(c) era-restricted(2019 後 osimertinib 第一線核可後的時段)</li>
-      <li><strong>Cost-offset analysis</strong>:住院、ICU、嚴重感染各自的 unit cost 引自發表文獻;ICER 加 ±30% sensitivity</li>
-    </ul>
-
-    <div class="aside">
-      <strong>為什麼要寫成「三層比較」?</strong>
-      因為這三個問題在臨床上是緊密相連的 ——「第一線就用最好的」如果只是 OS 較好,健保不會輕易給付;
-      但如果「sequential 也可以追平 OS,只是 toxicity 較重」,那資源論述就轉成「我們應該用第一線換 toxicity 的減免」。
-      把三層 nested comparison 用同一套 PSM 流水線跑完,能讓決策者直接讀到一個 coherent answer。
-    </div>
-  </section>
-
-  <!-- ============================== 3. Data & Workflow ============================== -->
-  <section>
-    <div class="section-num">§ 03 ・ Data &amp; Workflow</div>
-    <h2>
-      資料來源與分析流程
-      <span class="en">Data source and analytical pipeline</span>
-    </h2>
-
-    <p>
-      TriNetX Research Network 涵蓋全球約 <strong>160,181,281 位</strong>去識別化病人。
-      經過癌別、轉移狀態、prior anticancer therapy、嚴重共病、TKI 啟動時序等層層篩選後,得到 <strong>7,232 名 eligible 病人</strong>。
-      其中第一線 osimertinib 1,693 人、第一線第二代 TKI(afatinib/dacomitinib)803 人,
-      經過 1:1 PSM 之後 <strong>每組 777 人</strong>進入 as-started 主要分析。
-    </p>
-
-    <!-- ===== 圖 1:Study flow / PSM ===== -->
-    <figure>
-      <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Study flow diagram with PSM for osimertinib vs 2nd-gen TKI">
-        <text x="320" y="22" text-anchor="middle" font-family="Noto Serif TC, Fraunces, serif" font-size="13" fill="#143b34" font-weight="500">研究流程示意 ・ Cohort flow with target-trial-emulation PSM</text>
-
-        <!-- Top: source -->
-        <g transform="translate(40,46)">
-          <rect x="0" y="0" width="560" height="44" fill="#ede6d8" stroke="#d8cfbd"/>
-          <text x="280" y="18" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" fill="#3b3a36" font-weight="600">TriNetX Research Network ・ 全球 160,181,281 位病人(2014/01/01 – 2025/02/12)</text>
-          <text x="280" y="34" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" fill="#948a78" font-style="italic">經 age &lt;18、未確認轉移、雙重癌、prior anticancer、嚴重共病、未及時啟動 TKI 等排除 → 7,232 eligible</text>
-        </g>
-
-        <!-- Two streams -->
-        <g transform="translate(40,118)">
-          <!-- 2nd-gen TKI -->
-          <rect x="0" y="0" width="260" height="62" fill="#ede6d8" stroke="#a8703f" stroke-width="0.6"/>
-          <text x="130" y="22" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#143b34" font-weight="600">2nd-Gen EGFR-TKI (first-line)</text>
-          <text x="130" y="40" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" fill="#3b3a36">afatinib / dacomitinib</text>
-          <text x="130" y="55" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10" fill="#a8703f" font-style="italic">803 unmatched (as-started)</text>
-
-          <!-- Osimertinib -->
-          <rect x="300" y="0" width="260" height="62" fill="#cfdce3" stroke="#2c5b6e" stroke-width="0.6"/>
-          <text x="430" y="22" text-anchor="middle" font-family="Manrope, sans-serif" font-size="13" fill="#143b34" font-weight="600">Osimertinib (first-line)</text>
-          <text x="430" y="40" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" fill="#3b3a36">3rd-generation, mutant-selective</text>
-          <text x="430" y="55" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10" fill="#2c5b6e" font-style="italic">1,693 unmatched (as-started)</text>
-        </g>
-
-        <!-- arrows down -->
-        <g stroke="#5b7a64" stroke-width="0.8" fill="none">
-          <path d="M 170 182 L 170 213" marker-end="url(#a2)"/>
-          <path d="M 470 182 L 470 213" marker-end="url(#a2)"/>
-        </g>
-        <defs>
-          <marker id="a2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-            <path d="M0,0 L6,3 L0,6 z" fill="#5b7a64"/>
-          </marker>
-        </defs>
-
-        <!-- PSM box -->
-        <g transform="translate(40,213)">
-          <rect x="0" y="0" width="560" height="52" fill="rgba(44,91,110,.10)" stroke="#2c5b6e" stroke-width="0.8"/>
-          <text x="280" y="20" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" fill="#2c5b6e" font-weight="600">1:1 Greedy Nearest-Neighbour PSM(無放回)</text>
-          <text x="280" y="38" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" fill="#3b3a36" font-style="italic">age / sex / race / BMI / DM / HTN / IHD / HF / CKD / CNS metastases / ECOG PS ・ all SMD &lt; 0.10</text>
-        </g>
-
-        <!-- Final matched -->
-        <g transform="translate(40,288)">
-          <rect x="0" y="0" width="560" height="32" fill="#143b34"/>
-          <text x="280" y="20" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" fill="#f5f1ea" font-weight="600">
-            As-started cohort: 777 vs 777 ・ On-treatment(per-protocol): 364 vs 364 ・ Sequential analysis: 156 vs 156
-          </text>
-        </g>
-
-        <!-- Bottom annotation -->
-        <g transform="translate(40,332)">
-          <text x="280" y="14" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10" fill="#948a78" font-style="italic">
-            Primary: as-started (≥2 records in 3 mo) ・ Sensitivity: on-treatment (≥12 records in 6 mo) ・ Sequential: 2nd-gen → osimertinib upon progression
-          </text>
-        </g>
-      </svg>
-      <figcaption>
-        <span class="zh">圖 1 ・ 研究流程 —— 從 TriNetX 全球網絡到 1:1 PSM 配對後的三層分析樣本</span>
-        Figure 1 — Cohort flow with target-trial-emulation PSM for first-line, on-treatment, and sequential cohorts
-      </figcaption>
-    </figure>
-
-    <p>
-      配對前差異主要落在 <strong>種族(White 37.9% vs 17.2%、Asian 27.1% vs 42.5%)、性別(Female 66.2% vs 57.4%)、ECOG PS(0.2 vs 0.4)、腦轉移盛行率(15.3% vs 7.5%)</strong> ——
-      第二代 TKI 的使用者整體更年輕、體能稍差、有更多 Asian 比例(反映亞洲健保使用習慣與藥物可及性)。
-      經過 1:1 PSM 後,<strong>每組 777 人</strong>,所有主要變項 SMD 均 &lt; 0.1:平均年齡 64 歲、女性 ~62%、Asian ~43%、腦轉移 ~6%、ECOG ~0.4。
-      診斷到啟動 TKI 的中位時間兩組相似(27 vs 31 天)。
-    </p>
-  </section>
-
-  <!-- ============================== 4. Findings ============================== -->
-  <section>
-    <div class="section-num">§ 04 ・ Findings</div>
-    <h2>
-      主要發現
-      <span class="en">Key findings — survival, toxicity, sequential, and economics</span>
-    </h2>
-
-    <div class="headline-stat">
-      <div class="num">HR 0.618</div>
-      <div class="text">
-        <strong>第一線 osimertinib vs 第二代 TKI:OS 中位數 53.4 vs 33.2 個月</strong>
-        以第二代為 reference,osimertinib 的 OS HR 為 0.618(95% CI 0.522–0.731, p &lt; 0.001)——
-        相當於 <strong>38.2% 的相對死亡風險下降</strong>。E-value 2.618(下限 CI 3.241)—— 對未測量混淆 robust。
-      </div>
-    </div>
-
-    <div class="headline-stat">
-      <div class="num">53.4 vs 33.2</div>
-      <div class="text">
-        <strong>絕對的 20 個月生存差距</strong>
-        在 EGFR-mutant NSCLC 的真實世界,osimertinib 把 OS 中位數從 33 個月推到 53 個月。
-        FLAURA 的 38.6 個月被超越,反映本研究排除最早 30 天死亡 + 2019 後 supportive care 的進步。
-      </div>
-    </div>
-
-    <!-- ===== 圖 2:KM curve ===== -->
-    <figure>
-      <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kaplan–Meier survival curves after PSM">
-        <text x="320" y="22" text-anchor="middle" font-family="Noto Serif TC, Fraunces, serif" font-size="13" fill="#143b34" font-weight="500">Overall Survival ・ 1:1 PSM 之後(每組 777 人)</text>
-
-        <!-- Axis -->
-        <g transform="translate(70,46)">
-          <line x1="0" y1="0" x2="0" y2="220" stroke="#3b3a36" stroke-width="0.8"/>
-          <line x1="0" y1="220" x2="500" y2="220" stroke="#3b3a36" stroke-width="0.8"/>
-          <!-- y-ticks -->
-          <g font-family="Manrope, sans-serif" font-size="10" fill="#3b3a36">
-            <line x1="-4" y1="0"   x2="0" y2="0"   stroke="#3b3a36"/><text x="-9" y="4"   text-anchor="end">1.00</text>
-            <line x1="-4" y1="55"  x2="0" y2="55"  stroke="#3b3a36"/><text x="-9" y="59"  text-anchor="end">0.75</text>
-            <line x1="-4" y1="110" x2="0" y2="110" stroke="#3b3a36"/><text x="-9" y="114" text-anchor="end">0.50</text>
-            <line x1="-4" y1="165" x2="0" y2="165" stroke="#3b3a36"/><text x="-9" y="169" text-anchor="end">0.25</text>
-            <line x1="-4" y1="220" x2="0" y2="220" stroke="#3b3a36"/><text x="-9" y="224" text-anchor="end">0.00</text>
-          </g>
-          <!-- x-ticks every 12 mo, scale 0-96 -->
-          <g font-family="Manrope, sans-serif" font-size="10" fill="#3b3a36">
-            <line x1="0"   y1="220" x2="0"   y2="224" stroke="#3b3a36"/><text x="0"   y="236" text-anchor="middle">0</text>
-            <line x1="62.5" y1="220" x2="62.5" y2="224" stroke="#3b3a36"/><text x="62.5" y="236" text-anchor="middle">12</text>
-            <line x1="125" y1="220" x2="125" y2="224" stroke="#3b3a36"/><text x="125" y="236" text-anchor="middle">24</text>
-            <line x1="187.5" y1="220" x2="187.5" y2="224" stroke="#3b3a36"/><text x="187.5" y="236" text-anchor="middle">36</text>
-            <line x1="250" y1="220" x2="250" y2="224" stroke="#3b3a36"/><text x="250" y="236" text-anchor="middle">48</text>
-            <line x1="312.5" y1="220" x2="312.5" y2="224" stroke="#3b3a36"/><text x="312.5" y="236" text-anchor="middle">60</text>
-            <line x1="375" y1="220" x2="375" y2="224" stroke="#3b3a36"/><text x="375" y="236" text-anchor="middle">72</text>
-            <line x1="437.5" y1="220" x2="437.5" y2="224" stroke="#3b3a36"/><text x="437.5" y="236" text-anchor="middle">84</text>
-            <line x1="500" y1="220" x2="500" y2="224" stroke="#3b3a36"/><text x="500" y="236" text-anchor="middle">96</text>
-          </g>
-          <!-- Axis labels -->
-          <text x="-40" y="115" font-family="Manrope, sans-serif" font-size="11" fill="#3b3a36" transform="rotate(-90 -40 115)" text-anchor="middle">Survival probability</text>
-          <text x="250" y="262" font-family="Manrope, sans-serif" font-size="11" fill="#3b3a36" text-anchor="middle">Time (months)</text>
-
-          <!-- Osimertinib step curve (median ~53.4) -->
-          <path d="M0 0 L 30 8 L 60 18 L 90 30 L 125 42 L 160 56 L 200 72 L 240 88 L 278 100 L 320 110 L 360 124 L 400 138 L 440 152 L 470 168 L 500 178"
-                fill="none" stroke="#2c5b6e" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-          <!-- 2nd-gen step curve (median ~33.2) -->
-          <path d="M0 0 L 30 14 L 60 30 L 95 50 L 130 70 L 173 90 L 215 110 L 252 126 L 290 142 L 325 156 L 365 168 L 405 180 L 440 188 L 470 196 L 500 200"
-                fill="none" stroke="#a8703f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-          <!-- Median lines -->
-          <line x1="278" y1="100" x2="278" y2="220" stroke="#2c5b6e" stroke-width="0.6" stroke-dasharray="2 3"/>
-          <line x1="173" y1="110" x2="173" y2="220" stroke="#a8703f" stroke-width="0.6" stroke-dasharray="2 3"/>
-        </g>
-
-        <!-- Legend / annotations -->
-        <g transform="translate(420,60)" font-family="Manrope, sans-serif" font-size="11">
-          <rect x="0" y="0" width="14" height="3" fill="#2c5b6e"/>
-          <text x="20" y="4" fill="#143b34" font-weight="600">Osimertinib</text>
-          <text x="20" y="19" fill="#3b3a36" font-size="10">median OS 53.4 mo</text>
-
-          <rect x="0" y="36" width="14" height="3" fill="#a8703f"/>
-          <text x="20" y="40" fill="#143b34" font-weight="600">2nd-gen TKI</text>
-          <text x="20" y="55" fill="#3b3a36" font-size="10">median OS 33.2 mo</text>
-
-          <text x="0" y="86" fill="#2c5b6e" font-size="11" font-style="italic" font-weight="600">HR 0.618</text>
-          <text x="0" y="100" fill="#3b3a36" font-size="10">(95% CI 0.522–0.731)</text>
-          <text x="0" y="113" fill="#3b3a36" font-size="10">p &lt; 0.001</text>
-        </g>
-      </svg>
-      <figcaption>
-        <span class="zh">圖 2 ・ Kaplan-Meier 存活曲線 —— 第一線 osimertinib(深綠)的存活曲線明顯高於第二代 TKI(銅色),20 個月絕對 OS 差距</span>
-        Figure 2 — Kaplan–Meier overall survival after 1:1 propensity score matching
-      </figcaption>
-    </figure>
-
-    <h3>住院、ICU、嚴重感染:三個面向都顯著較少</h3>
-
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>結果(以第二代為 reference)</th>
-          <th>2nd-gen</th>
-          <th>Osim.</th>
-          <th>RR / HR (95% CI)</th>
-          <th>p</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td colspan="5" style="background:rgba(44,91,110,.06);font-weight:600;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase">主要結果</td></tr>
-        <tr><td>Overall survival(median, months)</td><td>33.2</td><td>53.4</td><td><strong>HR 0.618 (0.522–0.731)</strong></td><td>&lt;0.001</td></tr>
-        <tr><td colspan="5" style="background:rgba(44,91,110,.06);font-weight:600;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase">特定時間點死亡率</td></tr>
-        <tr><td>1-year mortality</td><td>18.8%</td><td>9.9%</td><td>RR 0.53 (0.43–0.63)</td><td>&lt;0.001</td></tr>
-        <tr><td>3-year mortality</td><td>37.8%</td><td>24.7%</td><td>RR 0.65 (0.57–0.76)</td><td>&lt;0.001</td></tr>
-        <tr><td>5-year mortality</td><td>42.5%</td><td>28.2%</td><td>RR 0.66 (0.57–0.78)</td><td>&lt;0.001</td></tr>
-        <tr><td colspan="5" style="background:rgba(44,91,110,.06);font-weight:600;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase">健保利用</td></tr>
-        <tr><td>Hospitalization</td><td>57.3%</td><td>46.2%</td><td><strong>RR 0.81 (0.71–0.93)</strong></td><td>0.003</td></tr>
-        <tr><td>ICU admission</td><td>5.5%</td><td>3.2%</td><td><strong>RR 0.58 (0.47–0.76)</strong></td><td>0.006</td></tr>
-        <tr><td>Severe infection</td><td>37.2%</td><td>25.4%</td><td><strong>RR 0.68 (0.58–0.82)</strong></td><td>&lt;0.001</td></tr>
-        <tr><td colspan="5" style="background:rgba(44,91,110,.06);font-weight:600;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase">毒性(機轉差異反映)</td></tr>
-        <tr><td>Dermatitis</td><td>12.7%</td><td>9.3%</td><td>RR 0.73 (0.61–0.89)</td><td>—</td></tr>
-        <tr><td>Paronychia</td><td>3.9%</td><td>6.8%</td><td>RR 1.77 (1.43–2.19)</td><td>—</td></tr>
-        <tr><td>Thrombocytopenia</td><td>4.4%</td><td>11.5%</td><td>RR 2.22 (1.98–2.45)</td><td>—</td></tr>
-        <tr><td>Abnormal ECG</td><td>3.3%</td><td>7.3%</td><td>RR 2.19 (1.86–2.55)</td><td>—</td></tr>
-        <tr><td>Fatigue</td><td>6.6%</td><td>12.2%</td><td>RR 1.86 (1.34–2.58)</td><td>—</td></tr>
-        <tr><td>Overall AE rate</td><td>58.6%</td><td>57.4%</td><td>RR 0.98 (0.91–1.06)</td><td>0.622</td></tr>
-      </tbody>
-    </table>
-
-    <p>
-      <strong>毒性 profile 反映 mechanism。</strong> 第二代是廣譜 ErbB family 不可逆抑制,
-      所以 wild-type EGFR 在皮膚上被打到 → dermatitis 多 28%;
-      osimertinib 是 mutant-selective,皮膚毒性少很多,但反而出現較多 <strong>thrombocytopenia(機轉與 megakaryocyte 上的 EGFR signalling 相關)、abnormal ECG / QTc 延長、fatigue、paronychia</strong>。
-      <em class="term">Overall AE rate 兩組相當(57.4% vs 58.6%),關鍵是「哪一種毒性會升級成 hospitalization」</em> —— 而這正是 osimertinib 贏的地方:嚴重感染少 32%、ICU 少 42%、住院少 19%。
-    </p>
-
-    <h3>Subgroup:腦轉移族群效應最強</h3>
-
-    <ul>
-      <li><strong>Brain metastases YES</strong>:HR 0.563(95% CI 0.434–0.731)—— 比 no-brain-met 更強</li>
-      <li><strong>Brain metastases NO</strong>:HR 0.796(0.629–0.991)—— 仍顯著但效應較小</li>
-      <li><strong>Male</strong>:HR 0.502(0.382–0.661)</li>
-      <li><strong>Female</strong>:HR 0.694(0.555–0.867)</li>
-      <li><strong>White race</strong>:HR 0.459(0.325–0.648)</li>
-      <li><strong>Asian race</strong>:HR 0.587(0.443–0.778)</li>
-      <li><strong>≥80 歲</strong>:HR 0.657(0.451–0.957)—— 高齡仍顯著</li>
-      <li><strong>vs Afatinib</strong>:HR 0.710(0.597–0.844);<strong>vs Dacomitinib</strong>:HR 0.755(0.354–1.612, NS,n=49)</li>
-    </ul>
-
-    <p>
-      <strong>腦轉移族群得益最多</strong> 跟 osimertinib 的 blood-brain barrier penetration 大幅優於第二代的臨床前證據完全對得上。
-      加上 EGFR-mutant NSCLC 有相當高的 occult CNS disease 比例,這個 subgroup 結果支持
-      <em class="term">「即便沒有確診腦轉移,也可優先選 osimertinib」</em> 的臨床慣例。
-    </p>
-
-    <h3>Sequential therapy:OS 追平,但代價在 toxicity</h3>
-
-    <p>
-      Sequential cohort(2nd-gen → osimertinib upon progression,PSM 後每組 156 人)的 OS 跟 first-line osimertinib 幾乎一樣:
-      <strong>52.1 vs 53.4 個月,HR 0.929(0.658–1.311),p = 0.651</strong>。
-      但 sequential 的代價,是在第二代階段付出明顯更高的 toxicity 負擔:
-    </p>
-
-    <table class="data-table">
-      <thead>
-        <tr><th>Toxicity / utilisation(during 2nd-gen phase)</th><th>Sequential</th><th>First-line osim.</th><th>差異</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Dermatitis</td><td>12.8%</td><td>9.0%</td><td>+3.8 個百分點</td></tr>
-        <tr><td>Hospitalization</td><td>57.1%</td><td>46.2%</td><td>+10.9 個百分點</td></tr>
-        <tr><td>Severe infection</td><td>37.2%</td><td>25.6%</td><td>+11.6 個百分點</td></tr>
-      </tbody>
-    </table>
-
-    <p>
-      這個發現重新定義了 sequential vs first-line 的辯論:<strong>當 OS 一樣時,問題就轉成「要不要讓病人多承擔一次毒性的代價」</strong>。
-      對緩和性目的的轉移性疾病而言,這個答案在臨床上很清楚 —— 能用第一線就用第一線。
-    </p>
-
-    <h3>經濟學:省下來的健保利用,抵掉部分藥費</h3>
-
-    <p>
-      Cost-offset analysis 顯示:雖然 osimertinib 藥費較高,但因為住院少 19%、ICU 少 42%、感染少 32%,
-      <strong>每千名病人省下約 $5.73 million 的健保利用成本</strong>,部分抵銷藥物採購成本差。
-      這個分析還沒有納入間接成本(productivity loss、caregiver burden、long-term complications),
-      所以實際的 systemwide 經濟效益可能還被低估。對健保決策者來說,這個 framing 比單看「osimertinib 比較貴」更接近 societal-level 真相。
-    </p>
-
-    <h3>方法學 robustness:E-value、negative controls、敏感性分析</h3>
-
-    <ul>
-      <li><strong>E-value 2.618(主結果)、3.241(下限 CI)</strong> —— 任何未測量混淆要同時跟 treatment 與 mortality 關聯 RR ≥ 2.6 才能推翻結論,屬於 strong robust</li>
-      <li><strong>Negative control outcomes</strong>:腎結石(RR 0.86)、膽結石(RR 0.87)、骨關節炎(RR 0.77)—— 全部接近 1.0,反向支持 PSM 後殘餘混淆有限</li>
-      <li><strong>On-treatment per-protocol(364/組)</strong>:Median OS 66.7 vs 52.4 個月,HR 0.67(0.51–0.88)—— 維持顯著</li>
-      <li><strong>US-only subset(143/組)</strong>:HR 0.78(0.55–1.11),directional consistent 但因樣本小未達顯著</li>
-      <li><strong>Era-restricted(2019 以後,osim 第一線核可後)</strong>:HR 0.659(0.570–0.762)—— 顯示在當代治療氛圍下效應一致</li>
-    </ul>
-  </section>
-
-  <!-- ============================== 5. Clinical Implications ============================== -->
-  <section>
-    <div class="section-num">§ 05 ・ Clinical Implications</div>
-    <h2>
-      臨床上要怎麼用這個結果
-      <span class="en">How I changed my practice after this</span>
-    </h2>
-
-    <p>
-      這篇研究讓我在門診對 EGFR-mutant NSCLC 的決策有幾個更清楚的支點:
-    </p>
-
-    <ul>
-      <li>
-        <strong>新診斷的轉移性 EGFR-mutant NSCLC,只要 osimertinib 可及,直接給第一線。</strong>
-        OS 33.2 → 53.4 個月、20 個月的絕對差距,加上 31% 住院、42% ICU、32% 嚴重感染的減少,
-        這已經不是「同效不同毒」的權衡,而是 osimertinib 在效果、安全、整體醫療負擔都全面領先。
-      </li>
-      <li>
-        <strong>不要把「先打便宜的、抗藥再換貴的」當成 cost-saving 的合理 default。</strong>
-        Sequential 雖然能追平 OS,但病人要多承擔一次第二代 TKI 的毒性 ——
-        住院多 11 個百分點、嚴重感染多 12 個百分點。在 palliative-intent setting,這是不必要的痛苦。
-      </li>
-      <li>
-        <strong>有腦轉移或腦轉風險高(腺癌、女性、never-smoker、年輕)的病人,osimertinib 訊號最強(HR 0.563)。</strong>
-        CNS penetration 是 osimertinib 機轉上的天生優勢,occult CNS disease 在 EGFR-mutant NSCLC 是常態。
-        即便還沒影像確診腦轉,我傾向把這個 indication 寫進來說服 reviewer / payer。
-      </li>
-      <li>
-        <strong>Osimertinib 不是無毒。</strong> 要主動監測 <strong>QTc、血小板、ECG 變化、慢性疲勞</strong>。
-        Baseline ECG + monthly during first 3 months,thrombocytopenia 在我們的資料裡比 FLAURA 報的還高(11.5%),
-        對有 antiplatelet / anticoagulant 的病人特別要留意。Paronychia 雖然較輕,但對日常生活品質影響大,提早衛教局部處理可以避免感染升級。
-      </li>
-      <li>
-        <strong>把「省下的住院費用」放進健保論述。</strong>
-        每千人 $5.73M 的健保利用節省是有力 framing —— 對 payer/HTA 是 systemwide 角度,
-        對 oncologist 是「我幫病人省了一次 ICU、避免了 thrombocytopenia 升級成出血住院」這種具象的臨床語言。
-      </li>
-      <li>
-        <strong>Postprogression treatment 的觀察:platinum-pemetrexed 啟用較少(23.9% vs 32.1%)且較晚(69.2 vs 42.5 個月),</strong>
-        對病人 toxicity timeline 是好事。Novel targeted agents(amivantamab、sacituzumab tirumotecan、datopotamab deruxtecan、ivonescimab)
-        的使用率兩組相當(4.8% vs 4.5%),目前還不是 EGFR-mutant NSCLC 的主流。
-      </li>
-    </ul>
-
-    <p>
-      這份研究在亞洲族群(占 44%)的訊號是一致的,所以對台灣的 EGFR-mutant NSCLC 病人來說,可以直接 inform 臨床決策 ——
-      不需要等 ethnic-specific trial 再下結論。
-    </p>
-  </section>
-
-  <!-- ============================== 6. Methodological Reflections ============================== -->
-  <section>
-    <div class="section-num">§ 06 ・ Methodological Reflections</div>
-    <h2>
-      方法學上的反思
-      <span class="en">Where this study could be challenged</span>
-    </h2>
-
-    <div class="reflect">
-      <strong>① EGFR mutation subtype 在 TriNetX 是隱形變項</strong><br>
-      <em class="term">Exon 19 deletion vs L858R</em> 對 TKI sensitivity 不同,L858R 的 osimertinib 效應通常較弱,
-      而 LUX-Lung 6 顯示 afatinib 對 exon 19 deletion 反而比較好。我們的資料庫沒有 structured field 抓得到 mutation subtype,
-      所以無法做 stratified analysis。如果兩組 mutation subtype 分佈差很多,可能會放大或縮小真實的 treatment effect。
-      用台灣本土 EGFR 突變登錄資料補強,是後續優先方向。
-    </div>
-
-    <div class="reflect">
-      <strong>② Dose reduction & treatment duration 無法精確 captured</strong><br>
-      第二代 TKI 在臨床上很常因為 toxicity 做 dose reduction(afatinib 40 → 30 → 20 mg/day),
-      adherence 對 efficacy 影響大;但 TriNetX 的處方紀錄無法直接看到「實際吃進去的劑量」。
-      On-treatment(≥12 records / 6 mo)為 per-protocol proxy 部分減輕這個問題,但仍是粗略 surrogate。
-    </div>
-
-    <div class="reflect">
-      <strong>③ Immortal time bias 的處理夠不夠?</strong><br>
-      我們要求 ≥30 天存活、≥2 處方在 3 個月內 (as-started),follow-up start 與 treatment initiation 對齊。
-      Sequential cohort 的設計多了一層複雜度 ——「從第二代開始 follow up 跟從第二代換到 osimertinib 才開始 follow」會給出完全不同的 estimate。
-      論文中採取的是 from 2nd-gen initiation,跟 first-line osimertinib 從 osim initiation 對齊,
-      這個對齊方式對 sequential arm 是相對 conservative,真實的 sequential disadvantage 可能比我們呈現的更大。
-    </div>
-
-    <div class="reflect">
-      <strong>④ Economic analysis 的數字是估計,不是 measurement</strong><br>
-      我們用的是 published unit cost 而非實際 TriNetX 內的成本資料,所以 $5.73M / 1,000 patients 是 estimate,
-      而非 administratively-derived true cost。Cost 在不同醫療系統(私營 vs 公營、台灣健保 vs 美國 commercial)差距很大,
-      所以這個數字在跨國 framing 時要重新校準。但 hospitalization-day reduction、ICU-day reduction、severe-infection reduction 這些 utilization metrics 是可以直接 carry over 的。
-    </div>
-
-    <div class="reflect">
-      <strong>⑤ 與 FLAURA 的 cross-validation</strong><br>
-      FLAURA(osim vs gefitinib/erlotinib)median OS 38.6 個月,我們的 osim 53.4 個月。
-      這個差距能用三個面向解釋:(1) 我們的 inclusion 要求 ≥30 天存活 + ≥2 處方/3 個月,排除最危重病人;
-      (2) 2014–2025 的觀察期跨越了 supportive care、postprogression therapy 的進步;
-      (3) 我們的族群有 44% Asian(EGFR-mutant 對 TKI 反應較好)。
-      重點是 osimertinib vs 2nd-gen 的<strong>相對</strong>差距(HR 0.618)穩定可靠,而 absolute median OS 在 generalisation 時要小心。
-    </div>
-
-    <p>
-      簡單講:這個研究在<strong>真實世界 EGFR-mutant NSCLC 證據缺口上補了三個面向 —— head-to-head 對第二代、sequential 取捨、健保利用經濟學</strong>。
-      但它仍是 observational evidence,EGFR mutation subtype 是最重要的 unmeasured confounder。
-      作為 first-line 決策的補強證據合理,但 mutation-specific 的決策仍應以分子病理為核心。
-    </p>
-  </section>
-
-  <!-- ============================== 7. Next Steps ============================== -->
-  <section>
-    <div class="section-num">§ 07 ・ Next Steps</div>
-    <h2>
-      後續想做的事
-      <span class="en">Where this line of work goes next</span>
-    </h2>
-
-    <ul>
-      <li><strong>台灣本土資料 + EGFR 突變登錄驗證</strong>:用健保 + 癌登 + 各家醫院 NGS 資料聯動,做 mutation subtype-stratified comparative analysis,特別是 L858R subgroup 是否仍 favour osimertinib</li>
-      <li><strong>Cost-effectiveness 國產化分析</strong>:用台灣健保 unit cost 重新跑 cost-offset,提供本地 HTA / 健保署參考的證據</li>
-      <li><strong>Quality of life 的觀察</strong>:與 PRO-CTCAE / EORTC QLQ-C30 整合,看 osimertinib 在「症狀負擔」上的真實感受</li>
-      <li><strong>Combination osimertinib 的真實世界比較</strong>:FLAURA2(osim + chemo)、MARIPOSA(amivantamab + lazertinib)在 RCT 已經有 PFS 訊號,但 toxicity-vs-benefit trade-off 在 RWE 仍未驗證</li>
-      <li><strong>Resistance pattern 的後續比較</strong>:第一線 osimertinib 抗藥 → on-target(C797S)vs off-target(MET amp, HER2 amp)的分佈在真實世界是不是與 trial 描述一致</li>
-    </ul>
-
-    <div class="bottom-cta">
-      <h3>對這個方法或結果有興趣討論?</h3>
-      <p>
-        歡迎透過<a href="../index.html#contact">聯繫頁</a>來信,
-        或從 <a href="https://doi.org/10.1200/OP-25-01390" target="_blank">JCO Oncology Practice 期刊頁</a> 取得全文(ASCO 訂閱),
-        以及論文 PDF <a href="../docs/publications/2026-jco-op-osimertinib-vs-2nd-tki.pdf" target="_blank">本網站收藏版 →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- ============================== 參考文獻 ============================== -->
-  <section class="refs">
-    <h2 style="border:none">主要參考文獻 / Key References</h2>
-    <ol>
-      <li><strong>Chen PH</strong>, Jhou HJ, Chang WC, Chen HY, Kao LT, Hsieh TYJ, Ye RH, Lai SW, Chen JH, Ho CL, <strong>Lee CH</strong>. Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation Epidermal Growth Factor Receptor-Tyrosine Kinase Inhibitors in Metastatic EGFR-Mutant Non–Small Cell Lung Cancer. <em>JCO Oncology Practice</em>. 2026 May 6 [Epub ahead of print]. <strong>(本研究)</strong></li>
-      <li>Soria JC, Ohe Y, Vansteenkiste J, et al. Osimertinib in Untreated EGFR-Mutated Advanced Non-Small-Cell Lung Cancer (FLAURA). <em>N Engl J Med</em>. 2018;378(2):113–125.</li>
-      <li>Ramalingam SS, Vansteenkiste J, Planchard D, et al. Overall Survival with Osimertinib in Untreated, EGFR-Mutated Advanced NSCLC. <em>N Engl J Med</em>. 2020;382(1):41–50.</li>
-      <li>Wu YL, Cheng Y, Zhou X, et al. Dacomitinib versus Gefitinib as First-Line Treatment for Patients with EGFR-Mutation-Positive Non-Small-Cell Lung Cancer (ARCHER 1050). <em>Lancet Oncol</em>. 2017;18(11):1454–1466.</li>
-      <li>Park K, Tan EH, O'Byrne K, et al. Afatinib versus Gefitinib as First-Line Treatment of Patients with EGFR-Mutation-Positive Non-Small-Cell Lung Cancer (LUX-Lung 7). <em>Lancet Oncol</em>. 2016;17(5):577–589.</li>
-      <li>Hernán MA, Robins JM. Using big data to emulate a target trial when a randomized trial is not available. <em>Am J Epidemiol</em>. 2016;183(8):758–764.</li>
-      <li>VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. <em>Ann Intern Med</em>. 2017;167(4):268–274.</li>
-      <li>Reungwetwattana T, Nakagawa K, Cho BC, et al. CNS Response to Osimertinib versus Standard EGFR Tyrosine Kinase Inhibitors in FLAURA. <em>J Clin Oncol</em>. 2018;36(33):3290–3297.</li>
-      <li>Planchard D, Jänne PA, Cheng Y, et al. Osimertinib with or without Chemotherapy in EGFR-Mutated Advanced NSCLC (FLAURA2). <em>N Engl J Med</em>. 2023;389(21):1935–1948.</li>
-      <li>Cho BC, Lu S, Felip E, et al. Amivantamab plus Lazertinib in Previously Untreated EGFR-Mutated Advanced NSCLC (MARIPOSA). <em>N Engl J Med</em>. 2024;391(16):1486–1498.</li>
-    </ol>
-  </section>
-
+</div>
 </article>
-
-<footer>
-  © 2026 Cho-Hao Howard Lee, MD ・ <a href="../index.html">回首頁</a>
-</footer>
-
+<aside class="next"><div class="wrap"><h2>其他研究筆記</h2><ul><li><span>研究筆記 05</span><a href="2026-07-rn-covid-mrna-vaccine-irae-ici.html">COVID-19 mRNA 疫苗與癌症免疫治療副作用</a></li><li><span>研究筆記 04</span><a href="2026-06-rn-2nd-gen-vs-1st-gen-tki-ph-all.html">成人費城染色體陽性 ALL：第一線該用 imatinib 還是 dasatinib？</a></li><li><span>研究筆記 02</span><a href="2026-05-rn-denosumab-vs-bisphosphonates-elderly.html">≥75 歲癌症骨轉移病人，Denosumab 真的比 Bisphosphonates 好嗎？</a></li></ul></div></aside>
+</main>
+<footer class="foot slim"><div class="wrap"><div class="fine"><span>© 2026 <a href="../">李卓豪 Cho-Hao Howard Lee, MD</a></span><span>本站文章為衛教與學術資訊，不能取代主治醫師的個別建議。</span></div></div></footer>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

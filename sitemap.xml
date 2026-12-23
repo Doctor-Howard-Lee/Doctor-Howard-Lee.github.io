@@ -1,32 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://doctor-howard-lee.github.io/</loc>
-    <lastmod>2026-05-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://doctor-howard-lee.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doctor-howard-lee.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doctor-howard-lee.github.io/"/>
   </url>
-
   <url>
-    <loc>https://doctor-howard-lee.github.io/posts/2026-05-cooling-cap-cia.html</loc>
-    <lastmod>2026-05-07</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://doctor-howard-lee.github.io/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant-TW" href="https://doctor-howard-lee.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://doctor-howard-lee.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://doctor-howard-lee.github.io/"/>
   </url>
-
+  <url>
+    <loc>https://doctor-howard-lee.github.io/posts/2026-07-rn-covid-mrna-vaccine-irae-ici.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://doctor-howard-lee.github.io/posts/2026-06-rn-2nd-gen-vs-1st-gen-tki-ph-all.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://doctor-howard-lee.github.io/posts/2026-05-rn-denosumab-vs-bisphosphonates-elderly.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://doctor-howard-lee.github.io/posts/2026-05-rn-abemaciclib-vs-palbociclib.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
   <url>
     <loc>https://doctor-howard-lee.github.io/posts/2026-05-ribociclib-ebc-adjuvant.html</loc>
-    <lastmod>2026-05-08</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-23</lastmod>
   </url>
-
+  <url>
+    <loc>https://doctor-howard-lee.github.io/posts/2026-05-cooling-cap-cia.html</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
   <url>
     <loc>https://doctor-howard-lee.github.io/docs/cv.pdf</loc>
     <lastmod>2026-05-07</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
   </url>
-
 </urlset>
