@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第一線 Osimertinib 真的比第二代 EGFR-TKI 好嗎？｜李卓豪醫師研究筆記</title>
-<meta name="description" content="2026 年發表於 JCO Oncology Practice 的真實世界 target trial emulation 研究——在轉移性 EGFR-mutant NSCLC，直接比較第一線 osimertinib 與第二代 EGFR-TKI 的存活、毒性、健保利用、藥物經濟學。研究筆記：研究問題、設計選擇、結果、Sequential therapy 取捨、方法學反思。">
+<meta name="description" content="EGFR 突變的轉移性肺癌，第一線 osimertinib 和第二代 EGFR-TKI 怎麼選？1,554 位配對病人：中位存活 53.4 對 33.2 個月（HR 0.62），並比較毒性、接續治療與醫療費用。">
 <meta name="author" content="Cho-Hao Howard Lee, MD">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="李卓豪 醫師 Cho-Hao Howard Lee, MD">
 <meta property="og:url" content="https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html">
 <meta property="og:title" content="第一線 Osimertinib 真的比第二代 EGFR-TKI 好嗎？">
-<meta property="og:description" content="2026 年發表於 JCO Oncology Practice 的真實世界 target trial emulation 研究——在轉移性 EGFR-mutant NSCLC，直接比較第一線 osimertinib 與第二代 EGFR-TKI 的存活、毒性、健保利用、藥物經濟學。研究筆記：研究問題、設計選擇、結果、Sequential therapy 取捨、方法學反思。">
+<meta property="og:description" content="EGFR 突變的轉移性肺癌，第一線 osimertinib 和第二代 EGFR-TKI 怎麼選？1,554 位配對病人：中位存活 53.4 對 33.2 個月（HR 0.62），並比較毒性、接續治療與醫療費用。">
 <meta property="og:image" content="https://doctor-howard-lee.github.io/images/share/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -35,25 +36,94 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "ScholarlyArticle",
- "headline": "Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation EGFR-TKIs in Metastatic EGFR-Mutant Non-Small Cell Lung Cancer",
- "description": "Research note on a target-trial-emulation, propensity-matched retrospective analysis comparing first-line osimertinib with second-generation EGFR-TKIs in metastatic EGFR-mutant NSCLC, with secondary analyses of sequential therapy and economic outcomes.",
+ "@type": "BlogPosting",
+ "headline": "第一線 Osimertinib 真的比第二代 EGFR-TKI 好嗎？",
+ "description": "EGFR 突變的轉移性肺癌，第一線 osimertinib 和第二代 EGFR-TKI 怎麼選？1,554 位配對病人：中位存活 53.4 對 33.2 個月（HR 0.62），並比較毒性、接續治療與醫療費用。",
  "url": "https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html",
+ "mainEntityOfPage": "https://doctor-howard-lee.github.io/posts/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.html",
+ "inLanguage": "zh-Hant-TW",
  "datePublished": "2026-05-14",
- "inLanguage": "zh-Hant",
+ "dateModified": "2026-12-23",
+ "image": "https://doctor-howard-lee.github.io/images/share/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.jpg",
  "author": {
-  "@type": "Physician",
+  "@type": "Person",
+  "@id": "https://doctor-howard-lee.github.io/#person",
   "name": "Cho-Hao Howard Lee",
+  "alternateName": [
+   "李卓豪",
+   "Cho-Hao Lee"
+  ],
   "url": "https://doctor-howard-lee.github.io/"
  },
+ "publisher": {
+  "@id": "https://doctor-howard-lee.github.io/#person"
+ },
+ "isPartOf": {
+  "@id": "https://doctor-howard-lee.github.io/#website"
+ },
+ "keywords": [
+  "real-world evidence",
+  "target trial emulation",
+  "EGFR-mutant NSCLC",
+  "osimertinib",
+  "lung cancer"
+ ],
  "isBasedOn": {
   "@type": "ScholarlyArticle",
-  "name": "Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation EGFR-TKIs in Metastatic EGFR-Mutant Non-Small Cell Lung Cancer",
-  "publisher": "JCO Oncology Practice (ASCO)",
-  "datePublished": "2026"
- },
- "image": "https://doctor-howard-lee.github.io/images/share/2026-05-rn-osimertinib-vs-2nd-gen-egfr-tki.jpg",
- "dateModified": "2026-12-23"
+  "name": "Survival, Toxicity, and Economic Outcomes of Osimertinib Versus Second-Generation Epidermal Growth Factor Receptor-Tyrosine Kinase Inhibitors in Metastatic Epidermal Growth Factor Receptor-Mutant Non-Small Cell Lung Cancer",
+  "url": "https://doi.org/10.1200/OP-25-01390",
+  "isPartOf": {
+   "@type": "Periodical",
+   "name": "JCO Oncology Practice"
+  },
+  "datePublished": "2026",
+  "author": [
+   {
+    "@type": "Person",
+    "name": "Po-Huang Chen"
+   },
+   {
+    "@type": "Person",
+    "name": "Hong-Jie Jhou"
+   },
+   {
+    "@type": "Person",
+    "name": "Wei-Cheng Chang"
+   },
+   {
+    "@type": "Person",
+    "name": "Hsin-Yu Chen"
+   },
+   {
+    "@type": "Person",
+    "name": "Li-Ting Kao"
+   },
+   {
+    "@type": "Person",
+    "name": "Tina Yi-Jin Hsieh"
+   },
+   {
+    "@type": "Person",
+    "name": "Ren-Hua Ye"
+   },
+   {
+    "@type": "Person",
+    "name": "Shiue-Wei Lai"
+   },
+   {
+    "@type": "Person",
+    "name": "Jia-Hong Chen"
+   },
+   {
+    "@type": "Person",
+    "name": "Ching-Liang Ho"
+   },
+   {
+    "@type": "Person",
+    "name": "Cho-Hao Lee"
+   }
+  ]
+ }
 }
 </script>
 </head>

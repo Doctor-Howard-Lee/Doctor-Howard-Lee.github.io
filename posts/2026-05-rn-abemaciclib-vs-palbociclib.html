@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>真實世界裡，abemaciclib 真的比 palbociclib 好嗎？｜李卓豪醫師研究筆記</title>
-<meta name="description" content="2025 年發表於 The Breast 的真實世界比較性研究——在 HR+/HER2− 轉移性乳癌第一線使用 abemaciclib 與 palbociclib 的療效與安全性比較。研究筆記：研究問題、設計選擇、結果、方法學反思。">
+<meta name="description" content="HR+/HER2− 轉移性乳癌第一線，abemaciclib 和 palbociclib 怎麼選？5,536 位配對病人：abemaciclib 組全因死亡風險較低（HR 0.80），但腹瀉較多（HR 1.83）。附敏感性分析與方法學反思。">
 <meta name="author" content="Cho-Hao Howard Lee, MD">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://doctor-howard-lee.github.io/posts/2026-05-rn-abemaciclib-vs-palbociclib.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="李卓豪 醫師 Cho-Hao Howard Lee, MD">
 <meta property="og:url" content="https://doctor-howard-lee.github.io/posts/2026-05-rn-abemaciclib-vs-palbociclib.html">
 <meta property="og:title" content="真實世界裡，abemaciclib 真的比 palbociclib 好嗎？">
-<meta property="og:description" content="2025 年發表於 The Breast 的真實世界比較性研究——在 HR+/HER2− 轉移性乳癌第一線使用 abemaciclib 與 palbociclib 的療效與安全性比較。研究筆記：研究問題、設計選擇、結果、方法學反思。">
+<meta property="og:description" content="HR+/HER2− 轉移性乳癌第一線，abemaciclib 和 palbociclib 怎麼選？5,536 位配對病人：abemaciclib 組全因死亡風險較低（HR 0.80），但腹瀉較多（HR 1.83）。附敏感性分析與方法學反思。">
 <meta property="og:image" content="https://doctor-howard-lee.github.io/images/share/2026-05-rn-abemaciclib-vs-palbociclib.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
@@ -34,25 +35,81 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "ScholarlyArticle",
- "headline": "Real-world comparative effectiveness of first-line abemaciclib versus palbociclib in HR+/HER2− metastatic breast cancer",
- "description": "Research note on a propensity-matched retrospective analysis comparing first-line CDK4/6 inhibitors in HR+/HER2− metastatic breast cancer.",
+ "@type": "BlogPosting",
+ "headline": "真實世界裡，abemaciclib 真的比 palbociclib 好嗎？",
+ "description": "HR+/HER2− 轉移性乳癌第一線，abemaciclib 和 palbociclib 怎麼選？5,536 位配對病人：abemaciclib 組全因死亡風險較低（HR 0.80），但腹瀉較多（HR 1.83）。附敏感性分析與方法學反思。",
  "url": "https://doctor-howard-lee.github.io/posts/2026-05-rn-abemaciclib-vs-palbociclib.html",
+ "mainEntityOfPage": "https://doctor-howard-lee.github.io/posts/2026-05-rn-abemaciclib-vs-palbociclib.html",
+ "inLanguage": "zh-Hant-TW",
  "datePublished": "2026-05-08",
- "inLanguage": "zh-Hant",
+ "dateModified": "2026-12-23",
+ "image": "https://doctor-howard-lee.github.io/images/share/2026-05-rn-abemaciclib-vs-palbociclib.jpg",
  "author": {
-  "@type": "Physician",
+  "@type": "Person",
+  "@id": "https://doctor-howard-lee.github.io/#person",
   "name": "Cho-Hao Howard Lee",
+  "alternateName": [
+   "李卓豪",
+   "Cho-Hao Lee"
+  ],
   "url": "https://doctor-howard-lee.github.io/"
  },
+ "publisher": {
+  "@id": "https://doctor-howard-lee.github.io/#person"
+ },
+ "isPartOf": {
+  "@id": "https://doctor-howard-lee.github.io/#website"
+ },
+ "keywords": [
+  "real-world evidence",
+  "CDK4/6 inhibitor",
+  "breast cancer",
+  "propensity score matching"
+ ],
  "isBasedOn": {
   "@type": "ScholarlyArticle",
-  "name": "Real-world comparative effectiveness of first-line abemaciclib versus palbociclib in HR+/HER2− metastatic breast cancer: a propensity-matched retrospective analysis",
-  "publisher": "The Breast",
-  "datePublished": "2025"
- },
- "image": "https://doctor-howard-lee.github.io/images/share/2026-05-rn-abemaciclib-vs-palbociclib.jpg",
- "dateModified": "2026-12-23"
+  "name": "Real-world comparative effectiveness of first-line abemaciclib versus palbociclib in HR+/HER2- metastatic breast cancer: A propensity-matched retrospective analysis",
+  "url": "https://doi.org/10.1016/j.breast.2025.104597",
+  "isPartOf": {
+   "@type": "Periodical",
+   "name": "The Breast"
+  },
+  "datePublished": "2025",
+  "author": [
+   {
+    "@type": "Person",
+    "name": "Cho-Hao Lee"
+   },
+   {
+    "@type": "Person",
+    "name": "Po-Huang Chen"
+   },
+   {
+    "@type": "Person",
+    "name": "Hong-Jie Jhou"
+   },
+   {
+    "@type": "Person",
+    "name": "Wei-Cheng Chang"
+   },
+   {
+    "@type": "Person",
+    "name": "Hsin-Yu Chen"
+   },
+   {
+    "@type": "Person",
+    "name": "Li-Ting Kao"
+   },
+   {
+    "@type": "Person",
+    "name": "Tina Yi-Jin Hsieh"
+   },
+   {
+    "@type": "Person",
+    "name": "Ming-Shen Dai"
+   }
+  ]
+ }
 }
 </script>
 </head>
