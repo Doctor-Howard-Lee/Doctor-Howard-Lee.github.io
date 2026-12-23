@@ -1,6 +1,6 @@
 /* ── 只有這兩行需要填 ─────────────────────────────
    填好後，全站每一頁會一起生效；留空就不會載入。 */
-const GA_ID = '';          // Google Analytics 的 Measurement ID，例如 'G-AB12CD34EF'
+const GOAT = 'drleechohao'; // GoatCounter 的網站代號：網址是 abc.goatcounter.com 就填 'abc'
 const CUSDIS_APP_ID = '';  // Cusdis 留言的 App ID；填入後文章底部才會出現留言區
 
 {
@@ -67,12 +67,23 @@ const CUSDIS_APP_ID = '';  // Cusdis 留言的 App ID；填入後文章底部才
     document.body.append(Object.assign(document.createElement('script'), { src: 'https://cusdis.com/js/cusdis.es.js', async: true }));
   }
 
-  /* 流量統計 */
-  if (GA_ID) {
-    document.head.append(Object.assign(document.createElement('script'), { src: 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID, async: true }));
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date());
-    gtag('config', GA_ID);
+  /* 流量統計（GoatCounter，不用 cookie）：瀏覽次數自動計算，另外記下論文、CV、電子郵件與外部連結的點擊 */
+  if (GOAT) {
+    $$('a[href]').forEach(a => {
+      const u = new URL(a.href, location), doi = u.href.match(/10\.\d{4,9}\/[^?#]+/);
+      const name = u.protocol === 'mailto:' ? 'click/email'
+        : /\.pdf$/.test(u.pathname) ? 'click/cv'
+        : u.host === location.host ? ''
+        : doi ? 'click/paper/' + decodeURIComponent(doi[0])
+        : 'click/link/' + u.host.replace(/^www\./, '');
+      if (name) Object.assign(a.dataset, { goatcounterClick: name, goatcounterTitle: a.textContent.trim().slice(0, 140) });
+    });
+    const s = Object.assign(document.createElement('script'), { src: 'https://gc.zgo.at/count.js', async: true });
+    s.dataset.goatcounter = `https://${GOAT}.goatcounter.com/count`;
+    document.body.append(s);
+    const fine = $('.foot .fine');
+    if (fine) fine.append(Object.assign(document.createElement('span'), {
+      textContent: document.documentElement.lang === 'en' ? 'Page views and clicks are counted without cookies and without identifying visitors.' : '本站統計瀏覽與點擊次數，不使用 cookie，也不辨識個人。'
+    }));
   }
 }
